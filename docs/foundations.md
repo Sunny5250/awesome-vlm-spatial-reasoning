@@ -1,6 +1,6 @@
 # Foundations before 26 June 2024
 
-[Home](../README.md) · [All papers](all.md) · [Benchmarks](benchmarks.md) · [Methods](methods.md) · [Reviews and analyses](analysis.md) · [Scope](scope.md)
+[Home](../README.md) · [中文](../README.zh-CN.md) · [Venues](venues.md) · [Code](code.md) · [All papers](all.md) · [Benchmarks](benchmarks.md) · [Methods](methods.md) · [Reviews and analyses](analysis.md) · [Scope](scope.md)
 
 These historical references are outside the main counts. B indicates a benchmark, M a method, and B+M both. Dates here use month precision.
 

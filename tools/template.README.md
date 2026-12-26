@@ -1,21 +1,99 @@
-# Awesome VLM Spatial Reasoning
+<a id="top"></a>
 
-**[中文导航](README.zh-CN.md) · [Benchmark guide](docs/benchmark-guide.md) · [Method guide](docs/method-guide.md) · [All papers](docs/all.md) · [CSV](data/papers.csv)**
+# Awesome VLM Spatial Reasoning [![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome)
 
-Can a model point to a chair, tell which way it faces, then find it again after walking into another room? This collection follows those questions across images, multi-view observations, video, 3D scenes and interactive environments.
+[![Papers](https://img.shields.io/badge/Papers-@@all@@-164766)](docs/all.md)
+[![Benchmarks](https://img.shields.io/badge/Benchmarks-@@benchmarks@@-00796B)](docs/benchmarks.md)
+[![Methods](https://img.shields.io/badge/Methods-@@methods@@-335BA5)](docs/methods.md)
+[![With code](https://img.shields.io/badge/With_code-@@code@@-82448D)](docs/code.md)
+[![Updated](https://img.shields.io/badge/Updated-2026--12--26-455A64)](docs/scope.md)
 
-**26 Jun 2024 – 26 Dec 2026** · **@@all@@ papers** · **@@core@@ core** · **@@related@@ related** · Newest first
+**English · [简体中文](README.zh-CN.md)**　|　[All papers by date](docs/all.md) · [Code](docs/code.md) · [Venues](docs/venues.md) · [CSV](data/papers.csv) · [BibTeX](data/papers.bib) · [Offline search](index.html)
 
-| I want to… | Start here | Dig deeper |
+A reading list for **spatial reasoning in vision-language models**. Explore how models estimate distances, connect different views, remember a room and plan actions from images, video or 3D observations.
+
+**26 Jun 2024 – 26 Dec 2026** · @@core@@ core papers and @@related@@ related works. [@@benchmarks@@ benchmark papers](docs/benchmarks.md) and [@@methods@@ methods](docs/methods.md) overlap by @@both@@ papers. [@@analysis@@ surveys and analyses](docs/analysis.md) and [@@old@@ earlier foundations](docs/foundations.md) have separate reading lists.
+
+**Start with a survey**　[Spatial understanding in LLMs and VLMs](https://aclanthology.org/2026.aacl-long.67/) · [Training data](https://arxiv.org/abs/2610.19108) · [Tasks, benchmarks and methods](https://arxiv.org/abs/2511.15722) · [All surveys](#topic-reviews)
+
+## Contents
+
+| Find a starting point | Explore the literature | Work with the data |
 |---|---|---|
-| Pick an evaluation | [@@bg@@ benchmark profiles](docs/benchmark-guide.md) with inputs, tasks and data | [@@benchmarks@@ evaluation papers](docs/benchmarks.md) |
-| Compare approaches | [@@mg@@ method profiles](docs/method-guide.md) with mechanisms and dependencies | [@@methods@@ method papers](docs/methods.md) |
-| Check whether a model uses the image | [Evidence and controls](#reading-a-result) | [@@analysis@@ analyses and reviews](docs/analysis.md) |
-| Trace an idea | [@@old@@ earlier foundations](docs/foundations.md) | [Full timeline](docs/all.md) · [Search and inclusion](docs/scope.md) |
+| [Methods with code](#methods) | [Latest papers](#latest) | [Datasets and scale](#datasets) |
+| [Recommended benchmarks](#benchmarks) | [Conference highlights](#venues) | [All @@families@@ topics](#topics) |
+| [Reading paths](#reading) | [Paper tree](#tree) · [Timeline](#timeline) | [Citation and contributions](#contribute) |
 
-Download [index.html](index.html) and open the saved file in a browser for instant, offline filtering by year, author, topic, scope and role. All records are embedded. For a spreadsheet, use [papers.csv](data/papers.csv).
+<a id="methods"></a>
 
-## Choose a benchmark by the evidence it requires
+## Methods with code
+
+Select a **method** to read its paper or **Code** to inspect its implementation. Stars refer to the linked public repository. Rows follow first release month. The selection covers different mechanisms and computing requirements.
+
+@@METHODS@@
+
+[All @@code@@ papers with code](docs/code.md) · [@@mg@@ method profiles with implementation notes](docs/method-guide.md) · [All methods](docs/methods.md) · [↑ Contents](#top)
+
+<a id="benchmarks"></a>
+
+## Recommended benchmarks
+
+Each row asks a different spatial question. Follow the benchmark name for the paper and [compare dataset sizes](#datasets) before choosing a protocol.
+
+@@BENCHMARKS@@
+
+[All @@benchmarks@@ benchmark papers](docs/benchmarks.md) · [@@bg@@ detailed profiles](docs/benchmark-guide.md) · [↑ Contents](#top)
+
+<a id="latest"></a>
+
+## Latest papers
+
+Selected December 2026 releases. `B` benchmark · `M` method · `B+M` both · `A` analysis · `S` survey.
+
+@@LATEST@@
+
+[All December releases](docs/all.md#2026-12) · [2025](docs/all.md#2025-12) · [2024](docs/all.md#2024-12)
+
+<a id="venues"></a>
+
+## Conference highlights
+
+[@@matched@@ papers by venue](docs/venues.md). Numbers count papers in this collection. † marks @@reported@@ venue labels based on author statements. Findings and satellite tracks have their own links. Each selection below links to the full event list.
+
+@@VENUES@@
+
+[↑ Contents](#top)
+
+<a id="tree"></a>
+
+## Paper tree
+
+![Four families of methods with twelve mechanisms and twenty-four papers](assets/paper-tree.svg)
+
+[Open the 24 papers in the tree](docs/atlas.md#paper-tree) · [Browse all topics](#topics)
+
+<a id="timeline"></a>
+
+## Timeline
+
+![Spatial evaluation, methods and diagnostics from 2024 to 2026](assets/timeline.svg)
+
+[Open the 15 timeline papers](docs/atlas.md#timeline) · [Month-by-month index](docs/all.md) · [Earlier foundations](docs/foundations.md)
+
+<a id="reading"></a>
+
+## Reading paths
+
+**How much of a room must the model see?** Start with [VSI-Bench](https://arxiv.org/abs/2412.14171) for a walkthrough. Compare [ReVSI](https://arxiv.org/abs/2604.24300) for evidence at a fixed frame budget and [ProSpace-Bench](https://arxiv.org/abs/2611.25865) for the first answerable moment in a stream. Check the question denominator, source frames decoded and visual tokens processed at each step.
+
+**Can the model put different views into one coordinate frame?** [MMSI-Bench](https://arxiv.org/abs/2505.23764) tests how observations fit together. [Disjoint-3DQA](https://arxiv.org/abs/2505.24257) separates the evidence across views. [MindCube](https://arxiv.org/abs/2506.21458) asks what a change in viewpoint would reveal.
+
+**What stays in memory?** Compare the events retained by [Cambrian-S](https://arxiv.org/abs/2511.04670), the working and episodic stores of [VLM²](https://arxiv.org/abs/2511.20644) and the fast weights in [Spatial-TTT](https://arxiv.org/abs/2603.12255). Look for what resets when a new scene begins.
+
+<details>
+<summary>More comparisons by evidence, training signal and inference cost</summary>
+
+#### Choose a benchmark by the evidence it requires
 
 | Question | Starting points | What changes |
 |---|---|---|
@@ -28,7 +106,7 @@ Download [index.html](index.html) and open the saved file in a browser for insta
 | Can it connect separated views? | [Disjoint-3DQA](https://arxiv.org/abs/2505.24257) · [MMSI-Bench](https://arxiv.org/abs/2505.23764) | Shared objects and camera motion help align observations. |
 | What can one image tell us? | [3DSRBench](https://arxiv.org/abs/2412.07825) · [Q-Spatial Bench](https://arxiv.org/abs/2409.09788) | Orientation, depth order and metric scale require different cues. |
 
-## Choose a method by what it stores or learns
+#### Choose a method by what it stores or learns
 
 | Family | Representative papers | Check before comparing |
 |---|---|---|
@@ -40,15 +118,45 @@ Download [index.html](index.html) and open the saved file in a browser for insta
 | Coordinates and maps | [MindCube](https://arxiv.org/abs/2506.21458) · [SpatialReasoner](https://arxiv.org/abs/2504.20024) · [SpatialCoT](https://arxiv.org/abs/2501.10074) | Is the map supplied, predicted, learned or elicited by a prompt? |
 | Spatial features | [Spatial-MLLM](https://arxiv.org/abs/2505.23747) · [Video-3D LLM](https://arxiv.org/abs/2412.00493) · [LLaVA-3D](https://arxiv.org/abs/2409.18125) | Distinguish RGB-only observations from depth, calibrated poses or point clouds. |
 
-## Reading a result
+#### Reading a result
 
 - **Is the necessary evidence visible?** [ReVSI](https://arxiv.org/abs/2604.24300) provides frame-budget-specific variants. Track the question set as well as the number of frames.
 - **Did vision contribute?** [Visual Credit Audit](https://arxiv.org/abs/2607.27069) distinguishes answer correctness, extra support from the image and response to relation changes.
 - **Which capability improved?** Separate numeric estimates, configuration, temporal order and planning. [Thinking in Space](https://arxiv.org/abs/2412.14171) probes cognitive maps on relative distance. That result concerns a particular subtask.
 - **What is being counted?** Roles overlap for @@both@@ papers. Each paper has one catalogue entry. The counts measure papers, so a suite containing many tasks can still contribute just one.
 
-## Scope and contributions
+</details>
 
-This is a high-recall, evolving bibliography. It includes preprints. The newest indexed submission in this snapshot is dated 24 December 2026. Publication and indexing delays, renamed versions, incomplete venue coverage and automatic tagging can introduce gaps or errors. See [how we searched](docs/scope.md) and [how to add or correct an entry](CONTRIBUTING.md).
+<a id="datasets"></a>
 
-Other useful collections include [Awesome Visual Spatial Reasoning](https://github.com/SIBench/Awesome-Visual-Spatial-Reasoning), [Awesome Spatial VLMs](https://github.com/vulab-AI/Awesome-Spatial-VLMs), [Awesome 3D Spatial Reasoning](https://github.com/wufeim/awesome-3d-spatial-reasoning) and [Awesome Spatial Reasoning](https://github.com/arijitray1993/awesome-spatial-reasoning). Their links helped us discover papers. Please cite the original research when using it.
+## Datasets and scale
+
+@@bg@@ benchmark profiles by first release year. Select a **scale** for the primary source. Counts may refer to a split, questions, scenes, tasks or episodes. Data links may contain only annotations or samples. Image access can require a separate license.
+
+@@SETS@@
+
+[All benchmark papers](docs/benchmarks.md) · [↑ Contents](#top)
+
+<a id="topics"></a>
+
+## Papers by topic
+
+@@all@@ papers, each filed once under its main topic. Within each topic, core work comes first and related work is expandable. Both lists run newest first. Search the [multi-tag index](docs/all.md) for papers that span several topics.
+
+`B` benchmark · `M` method · `B+M` both · `A` analysis · `S` survey · † author-reported venue
+
+@@TOC@@
+
+@@TOPICS@@
+
+<a id="contribute"></a>
+
+## Citation and contributions
+
+- **Cite the research.** Import [papers.bib](data/papers.bib) into a reference manager. Entries cite the indexed version, usually arXiv v1. Check the camera-ready metadata before submitting a manuscript.
+- **Search offline.** Save [index.html](index.html) and open it in a browser. Filter by family, venue, code, year, topic, scope and role. The catalogue is embedded.
+- **Help improve the list.** [Suggest a paper or correction](CONTRIBUTING.md) with the publication link and its spatial task. The [scope](docs/scope.md) and [search log](docs/queries.md) describe coverage. The latest arXiv v1 found is dated 24 December 2026. Preprints, renamed papers, partial proceedings coverage and approximate tags leave room for omissions and misclassification.
+
+The layout draws on [Awesome Industrial Anomaly Detection](https://github.com/m-3lab/awesome-industrial-anomaly-detection). See also [Awesome Visual Spatial Reasoning](https://github.com/SIBench/Awesome-Visual-Spatial-Reasoning), [Awesome Spatial VLMs](https://github.com/vulab-AI/Awesome-Spatial-VLMs), [Awesome 3D Spatial Reasoning](https://github.com/wufeim/awesome-3d-spatial-reasoning) and [Awesome Spatial Reasoning](https://github.com/arijitray1993/awesome-spatial-reasoning).
+
+[↑ Contents](#top)

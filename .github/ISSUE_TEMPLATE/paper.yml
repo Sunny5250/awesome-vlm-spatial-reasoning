@@ -1,0 +1,36 @@
+name: Paper addition or correction
+description: Suggest a public paper, report a broken link or correct a record.
+title: "[Paper] "
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Original paper
+      description: Enter the arXiv, DOI, OpenReview or publisher URL.
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Contribution
+      options:
+        - Benchmark
+        - Method
+        - Benchmark + Method
+        - Analysis
+        - Survey
+        - Correction
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: What spatial judgment does it test or improve?
+      description: Include input modality, main contribution and first public date. For a correction, describe the change and link its evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: release
+    attributes:
+      label: Optional resources
+      description: Link the proceedings, code, project and data. Specify any split or unit for benchmark counts.

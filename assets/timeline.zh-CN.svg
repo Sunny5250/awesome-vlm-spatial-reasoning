@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="485" viewBox="0 0 1040 485" role="img">
+<title>空间推理里程碑</title>
+<rect width="100%" height="100%" rx="12" fill="#f7f9fc"/>
+<g font-family="Arial,Helvetica,DejaVu Sans,Noto Sans CJK SC,sans-serif">
+<text x="30" y="36" fill="#122d42" font-size="19" font-weight="700">阶段主题</text>
+<text x="244" y="36" fill="#122d42" font-size="19" font-weight="700">评测基准</text>
+<text x="513" y="36" fill="#122d42" font-size="19" font-weight="700">方法演进</text>
+<text x="770" y="36" fill="#122d42" font-size="19" font-weight="700">诊断与反例</text>
+<path d="M27 53 H1010" stroke="#cdd9e5" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="89" fill="#122d42" font-size="18" font-weight="700">2026 下半年</text>
+<text x="30" y="116" fill="#475f74" font-size="17" font-weight="400">主动取证</text>
+<path d="M244 92 v84" stroke="#006f68" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="244" cy="92" r="6" fill="#006f68"/>
+<text x="261" y="90" fill="#006f68" font-size="19" font-weight="700">BeyondSight</text>
+<text x="261" y="115" fill="#465f74" font-size="16" font-weight="400">2026-12</text>
+<path d="M513 92 v84" stroke="#2e55a2" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="513" cy="92" r="6" fill="#2e55a2"/>
+<text x="530" y="90" fill="#2e55a2" font-size="19" font-weight="700">Uspace</text>
+<text x="530" y="115" fill="#465f74" font-size="16" font-weight="400">2026-12</text>
+<path d="M770 92 v84" stroke="#834499" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="770" cy="92" r="6" fill="#834499"/>
+<text x="787" y="90" fill="#834499" font-size="19" font-weight="700">CameraShortcut</text>
+<text x="787" y="115" fill="#465f74" font-size="16" font-weight="400">2026-12</text>
+<path d="M30 136 H213" stroke="#dbe4ee" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="173" fill="#122d42" font-size="18" font-weight="700">2026 上半年</text>
+<text x="30" y="200" fill="#475f74" font-size="17" font-weight="400">在线推理</text>
+<path d="M244 176 v84" stroke="#006f68" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="244" cy="176" r="6" fill="#006f68"/>
+<text x="261" y="174" fill="#006f68" font-size="19" font-weight="700">ReVSI</text>
+<text x="261" y="199" fill="#465f74" font-size="16" font-weight="400">2026-04</text>
+<path d="M513 176 v84" stroke="#2e55a2" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="513" cy="176" r="6" fill="#2e55a2"/>
+<text x="530" y="174" fill="#2e55a2" font-size="19" font-weight="700">Spatial-TTT</text>
+<text x="530" y="199" fill="#465f74" font-size="16" font-weight="400">2026-03</text>
+<path d="M770 176 v84" stroke="#834499" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="770" cy="176" r="6" fill="#834499"/>
+<text x="787" y="174" fill="#834499" font-size="19" font-weight="700">FlipSet</text>
+<text x="787" y="199" fill="#465f74" font-size="16" font-weight="400">2026-02</text>
+<path d="M30 220 H213" stroke="#dbe4ee" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="257" fill="#122d42" font-size="18" font-weight="700">2025 下半年</text>
+<text x="30" y="284" fill="#475f74" font-size="17" font-weight="400">长时回忆</text>
+<path d="M244 260 v84" stroke="#006f68" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="244" cy="260" r="6" fill="#006f68"/>
+<text x="261" y="258" fill="#006f68" font-size="19" font-weight="700">MMSI-Video-Bench</text>
+<text x="261" y="283" fill="#465f74" font-size="16" font-weight="400">2025-12</text>
+<path d="M513 260 v84" stroke="#2e55a2" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="513" cy="260" r="6" fill="#2e55a2"/>
+<text x="530" y="258" fill="#2e55a2" font-size="19" font-weight="700">Cambrian-S</text>
+<text x="530" y="283" fill="#465f74" font-size="16" font-weight="400">2025-11</text>
+<path d="M770 260 v84" stroke="#834499" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="770" cy="260" r="6" fill="#834499"/>
+<text x="787" y="258" fill="#834499" font-size="19" font-weight="700">VSC-Repeat</text>
+<text x="787" y="283" fill="#465f74" font-size="16" font-weight="400">2025-11</text>
+<path d="M30 304 H213" stroke="#dbe4ee" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="341" fill="#122d42" font-size="18" font-weight="700">2025 上半年</text>
+<text x="30" y="368" fill="#475f74" font-size="17" font-weight="400">跨视角推断</text>
+<path d="M244 344 v84" stroke="#006f68" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="244" cy="344" r="6" fill="#006f68"/>
+<text x="261" y="342" fill="#006f68" font-size="19" font-weight="700">MMSI-Bench</text>
+<text x="261" y="367" fill="#465f74" font-size="16" font-weight="400">2025-05</text>
+<path d="M513 344 v84" stroke="#2e55a2" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="513" cy="344" r="6" fill="#2e55a2"/>
+<text x="530" y="342" fill="#2e55a2" font-size="19" font-weight="700">MindCube</text>
+<text x="530" y="367" fill="#465f74" font-size="16" font-weight="400">2025-06</text>
+<path d="M770 344 v84" stroke="#834499" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="770" cy="344" r="6" fill="#834499"/>
+<text x="787" y="342" fill="#834499" font-size="19" font-weight="700">Disjoint-3DQA</text>
+<text x="787" y="367" fill="#465f74" font-size="16" font-weight="400">2025-05</text>
+<path d="M30 388 H213" stroke="#dbe4ee" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="425" fill="#122d42" font-size="18" font-weight="700">2024 下半年</text>
+<text x="30" y="452" fill="#475f74" font-size="17" font-weight="400">空间关系</text>
+<circle cx="244" cy="428" r="6" fill="#006f68"/>
+<text x="261" y="426" fill="#006f68" font-size="19" font-weight="700">VSI-Bench</text>
+<text x="261" y="451" fill="#465f74" font-size="16" font-weight="400">2024-12</text>
+<circle cx="513" cy="428" r="6" fill="#2e55a2"/>
+<text x="530" y="426" fill="#2e55a2" font-size="19" font-weight="700">RoboSpatial</text>
+<text x="530" y="451" fill="#465f74" font-size="16" font-weight="400">2024-11</text>
+<circle cx="770" cy="428" r="6" fill="#834499"/>
+<text x="787" y="426" fill="#834499" font-size="19" font-weight="700">COMFORT</text>
+<text x="787" y="451" fill="#465f74" font-size="16" font-weight="400">2024-10</text>
+</g>
+</svg>
