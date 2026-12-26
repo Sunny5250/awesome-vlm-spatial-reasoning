@@ -1,319 +1,302 @@
-#!/usr/bin/env python3
-"""Render the catalogue with only the Python standard library."""
+"""Generate the bilingual lists, reading guides, bibliography and offline search."""
 
 import argparse
 import csv
-from collections import Counter
-from datetime import date
-import verify as audit
-import atlas
-import directory
-from directory import md, link, refs, venue
 import json
-from pathlib import Path
 import re
-from urllib.parse import urlparse
+from itertools import groupby
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import atlas
+import verify
+from directory import FAMILIES, SHORT, bibliography, link, md, table
 
 ROOT = Path(__file__).resolve().parents[1]
-CHECK = argparse.ArgumentParser()
-CHECK.add_argument("--check", action="store_true", help="Fail if generated files are stale.")
-check = CHECK.parse_args().check
-stale = []
+START, END = "2024-06-26", "2026-12-26"
+HOME = "[Home](../README.md) · [中文](../README.zh-CN.md) · [导读](all.md) · [Search](../index.html)"
+ROLES = {
+    "Benchmark": ["B"],
+    "Method": ["M"],
+    "Benchmark + Method": ["B", "M"],
+    "Analysis": ["D"],
+    "Survey": ["S"],
+}
+TITLE = "# Awesome VLM Spatial Reasoning [![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome)"
+HEAD = [["Title", "Venue", "Code"], ["论文标题", "发表会议", "代码"]]
 
 
 def read(name):
-    with (ROOT / "data" / (name + ".csv")).open(encoding="utf8", newline="") as file:
-        return list(csv.DictReader(file))
+    with (ROOT / "data" / (name + ".csv")).open(encoding="utf8", newline="") as f:
+        return list(csv.DictReader(f))
 
 
-def write(name, text):
-    path = ROOT / name
-    text = text.strip() + "\n"
-    if check:
-        if not path.exists() or path.read_text(encoding="utf8") != text:
-            stale.append(name)
-    else:
-        path.parent.mkdir(exist_ok=True, parents=True)
-        path.write_text(text, encoding="utf8")
+def published(p):
+    match = re.search(r" (20\d\d)$", p["venue"])
+    return match[1] if match else p["date"][:4]
 
 
-def url(s):
-    u = urlparse(s)
-    return u.scheme == "https" and u.hostname and not re.search(r"[\s<>]", s)
+def row(p, year=True):
+    name = p["venue"] or "arXiv"
+    if not year:
+        name = re.sub(r" 20\d\d$", "", name)
+    venue = link(name, p["venue_url"]) or md(name)
+    return [link(p["title"], p["paper"]), venue, link("GitHub", p["code"]) or "—"]
 
 
-def require(value, msg):
-    if not value:
-        raise ValueError(msg)
-
-
-def verify(rows):
-    for field in ["id", "title", "paper"]:
-        seen = set()
-        for r in rows:
-            v = r[field].strip().casefold()
-            require(v and v not in seen, f"Duplicate or empty {field}: {v}")
-            seen.add(v)
-    for r in rows:
-        i = r["id"]
-        require(r["scope"] in {"core", "related"}, i)
-        require(r["role"] in {"Method", "Benchmark", "Benchmark + Method", "Survey", "Analysis"}, i)
-        require(r["authors"] and r["topics"] and r["source_queries"], i)
-        require(r["date"] >= "2024-06-26" and r["date"] <= "2026-12-26", i)
-        date.fromisoformat(r["date"] + ("-01" if len(r["date"]) == 7 else ""))
-        if r["arxiv_v1"]:
-            date.fromisoformat(r["arxiv_v1"])
-            require(r["paper"] == "https://arxiv.org/abs/" + i and re.fullmatch(r"\d{4}\.\d{5}", i), i)
-        require(r["family"] in directory.FAMILIES, f"{i} family")
-        require(r["repo_kind"] in {"", "code", "data", "project"}, f"{i} repository type")
-        require(bool(r["repository"]) == bool(r["repo_kind"]) == bool(r["repo_source"]), f"{i} repository")
-        require(
-            not r["repository"] or re.fullmatch(r"https://github.com/[\w.-]+/[\w.-]+", r["repository"]), i
-        )
-        require(r["venue_basis"] in {"", "venue", "author"}, i)
-        require(bool(r["venue_index"]) == bool(r["venue_url"]) == bool(r["venue_basis"]), f"{i} venue")
-        require(
-            bool(r["benchmark"])
-            == bool(r["size"])
-            == bool(r["size_source"])
-            == bool(r["task_zh"])
-            == bool(r["inputs_zh"])
-            == bool(r["size_zh"]),
-            f"{i} scale",
-        )
-        for k in [
-            "paper",
-            "venue_url",
-            "project",
-            "method_project",
-            "data",
-            "author_links",
-            "repository",
-            "repo_source",
-            "size_source",
-        ]:
-            for item in r[k].split(" | "):
-                require(not item or url(item), f"{i} {k} {item}")
-        for k in ["benchmark", "method"]:
-            require(not r[k] or k.title() in r["role"], f"{i} {k}")
-        require(not r["benchmark"] or (r["inputs"] and r["evaluation"]), i)
-        require(not r["method"] or (r["mechanism"] and r["approach"]), i)
-    require(all(a["date"] >= b["date"] for a, b in zip(rows, rows[1:])), "Sort rows newest first")
-
-
-def paper(r):
-    return link(r["title"], r["paper"])
-
-
-def sections(rows, fmt, headings):
-    out = []
-    last = ""
-    for r in rows:
-        month = r["date"][:7]
-        if month != last:
-            out += ["", "## " + month, "", "| " + " | ".join(headings) + " |", "|" + "---|" * len(headings)]
-            last = month
-        out.append("| " + " | ".join(fmt(r)) + " |")
-    return "\n".join(out)
-
-
-def catalog(r):
-    names = list(
-        dict.fromkeys(
-            x
-            for x in (r["benchmark"], r["method"], r["keywords"])
-            if x and x.lower() not in r["title"].lower()
-        )
+def homepage(rows, lang):
+    sections = [
+        ("benchmarks", "B", ("Benchmarks", "评测基准")),
+        ("methods", "M", ("Methods", "推理方法")),
+    ]
+    header = [
+        "**English** · [简体中文](README.zh-CN.md)",
+        "[English](README.md) · **简体中文**",
+    ][lang]
+    nav, body = [], []
+    for year in sorted({published(r) for r in rows}, reverse=True):
+        entries = [r for r in rows if published(r) == year]
+        body.append("## " + year)
+        links = []
+        for slug, flag, names in sections:
+            selected = [r for r in entries if flag in ROLES[r["role"]]]
+            if not selected:
+                continue
+            anchor = f"{slug}-{year}"
+            links.append(link(names[lang], "#" + anchor))
+            groups = {}
+            for p in selected:
+                topic = (
+                    p["benchmark_topic"]
+                    if flag == "B" and p["benchmark_topic"]
+                    else p["topic"]
+                )
+                groups.setdefault(topic, []).append(p)
+            ordered = [topic for topic in FAMILIES if topic in groups]
+            directions = " · ".join(
+                link(SHORT[k][lang], f"#{anchor}-{k}") for k in ordered
+            )
+            body.extend([f'<a id="{anchor}"></a>', "### " + names[lang], directions])
+            for k in ordered:
+                body.extend(
+                    [
+                        f'<a id="{anchor}-{k}"></a>',
+                        "#### " + FAMILIES[k][lang],
+                        table(HEAD[lang], [row(p, False) for p in groups[k]]),
+                    ]
+                )
+        nav.append(f"**[{year}](#{year})**　" + " · ".join(links))
+    footer = [
+        ("Reading notes", "中文导读", "docs/all.md"),
+        ("Surveys & analyses", "综述与分析", "docs/analysis.md"),
+        ("Atlas", "研究脉络", "docs/atlas.md"),
+        ("Offline search", "离线检索", "index.html"),
+        ("Related work", "相邻研究", "docs/related.md"),
+        ("Scope", "收录范围", "docs/scope.md"),
+        ("CSV", "CSV", "data/papers.csv"),
+        ("BibTeX", "BibTeX", "data/papers.bib"),
+        ("Contribute", "补充论文", "CONTRIBUTING.md"),
+    ]
+    return "\n\n".join(
+        [
+            TITLE,
+            header,
+            "<br>\n".join(nav),
+            *body,
+            " · ".join(link(i[lang], i[2]) for i in footer),
+        ]
     )
-    title = paper(r) + (" • " + md(" / ".join(names)) if names else "")
-    links = " · ".join(filter(None, [venue(r), refs(r, full=True)]))
-    return [
-        r["date"],
-        title,
-        r["role"] + " · " + r["scope"],
-        md(r["topics"].replace(" | ", " · ")),
-        links or "—",
-    ]
 
 
-rows = read("papers")
-verify(rows)
-old = read("foundations")
-for r in old:
-    require(url(r["paper"]) and url(r["project"]) and r["date"] <= "2024-06", r["name"])
-require(not {p["paper"] for p in rows} & {p["paper"] for p in old}, "Foundations overlap")
-home = "[Home](../README.md) · [中文](../README.zh-CN.md) · [Venues](venues.md) · [Code](code.md) · [All papers](all.md) · [Benchmarks](benchmarks.md) · [Methods](methods.md) · [Reviews and analyses](analysis.md) · [Scope](scope.md)"
-groups = {
-    "all": ("All papers", rows),
-    "benchmarks": ("Benchmark and evaluation papers", [r for r in rows if "Benchmark" in r["role"]]),
-    "methods": ("Methods and training resources", [r for r in rows if "Method" in r["role"]]),
-    "analysis": ("Analyses and surveys", [r for r in rows if r["role"] in ("Analysis", "Survey")]),
-}
-for name, (title, subset) in groups.items():
-    c = Counter(r["scope"] for r in subset)
-    years = Counter(r["date"][:4] for r in subset)
-    page = [
-        f"# {title}",
-        home,
-        f"**{len(subset):,} papers** · {c['core']} core · {c['related']} related",
-        " · ".join(
-            f"[{y} ({years[y]})](#{max(r['date'][:7] for r in subset if r['date'].startswith(y))})"
-            for y in sorted(years, reverse=True)
+def resources(p):
+    return [u for u in [p["code"], *p["resources"].split(" | ")] if u]
+
+
+def refs(p):
+    links = []
+    for url in resources(p):
+        host = urlsplit(url).hostname or ""
+        if url == p["code"]:
+            label = "GitHub"
+        elif (
+            "/datasets/" in url
+            or "/annotations/" in url
+            or url.endswith((".json", ".jsonl"))
+        ):
+            label = "Data"
+        elif host == "arxiv.org":
+            label = "Version"
+        elif host == "huggingface.co":
+            label = "Hugging Face"
+        else:
+            label = "Project"
+        links.append(link(label, url))
+    return " · ".join(links)
+
+
+def guide(rows, entries, kind):
+    bench = kind == "benchmark"
+    names = {e["id"]: e for e in entries if e["kind"] == kind}
+    selected = [p for p in rows if p["id"] in names]
+    title = "Benchmark guide" if bench else "Method guide"
+    out = ["# " + title, HOME]
+    for year, papers in groupby(selected, key=lambda p: p["date"][:4]):
+        data = []
+        for p in papers:
+            entry = names[p["id"]]
+            cells = [link(entry["name"], p["paper"]), md(entry["description"])]
+            if bench:
+                cells.append(link(entry["scale"], entry["source"]))
+            data.append([*cells, refs(p) or "—"])
+        heads = (
+            ["Benchmark", "Task", "Scale", "Links"]
+            if bench
+            else ["Method", "Approach", "Links"]
+        )
+        out.extend(["## " + year, table(heads, data)])
+    return "\n\n".join(out)
+
+
+def list_page(name, title, records):
+    out = ["# " + title, HOME]
+    if name == "all":
+        out.append(
+            "[基准选读](benchmark-guide.md) · [方法选读](method-guide.md) · [综述与分析](analysis.md) · [代码](code.md) · [按会议查找](venues.md) · [早期工作](foundations.md) · [相邻研究](related.md)"
+        )
+    groups = [(y, list(g)) for y, g in groupby(records, key=lambda p: p["date"][:4])]
+    out.append(" · ".join(link(y, "#" + y) for y, _ in groups))
+    for year, group in groups:
+        out.append("## " + year)
+        if name == "related":
+            out.append(table(HEAD[0], [row(p) for p in group]))
+            continue
+        for month, papers in groupby(group, key=lambda p: p["date"][:7]):
+            out.append("### " + month)
+            items = []
+            for p in papers:
+                more = refs(p)
+                s = link(p["title"], p["paper"]) + (" · " + more if more else "")
+                items.append("- " + s + "<br>\n  " + md(p["summary_zh"]))
+            out.append("\n".join(items))
+    return "\n\n".join(out)
+
+
+def venues(rows):
+    out = ["# Venues", HOME]
+    years = sorted({published(p) for p in rows if p["venue"]}, reverse=True)
+    for y in years:
+        out.append("## " + y)
+        for name in sorted(
+            {p["venue"] for p in rows if p["venue"] and published(p) == y},
+            key=str.casefold,
+        ):
+            out.append("### " + re.sub(r" 20\d\d$", "", name))
+            out.append(
+                "\n".join(
+                    "- " + link(p["title"], p["venue_url"] or p["paper"])
+                    for p in rows
+                    if p["venue"] == name
+                )
+            )
+    return "\n\n".join(out)
+
+
+def viewer(rows, related, guides):
+    papers = []
+    for p in [*rows, *related]:
+        papers.append(
+            dict(
+                title=p["title"],
+                paper=p["paper"],
+                date=p["date"],
+                authors=p["authors"].split(" | "),
+                name=" ".join(g["name"] for g in guides if g["id"] == p["id"]),
+                topic=p.get("topic", "related"),
+                benchmarkTopic=p.get("benchmark_topic", ""),
+                roles=ROLES.get(p.get("role"), []),
+                summary=p.get("summary_zh", ""),
+                code=p["code"],
+                resources=resources(p),
+                venue=p["venue"],
+                other_version=p["venue_url"],
+            )
+        )
+    payload = dict(topics={key: zh for key, (_, zh) in FAMILIES.items()}, papers=papers)
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace(
+        "<", "\\u003c"
+    )
+    return (
+        (ROOT / "tools/viewer.html")
+        .read_text(encoding="utf8")
+        .replace("@@START@@", START)
+        .replace("@@END@@", END)
+        .replace("@@PAYLOAD@@", data)
+    )
+
+
+def build(check):
+    def write(name, body):
+        path = ROOT / name
+        text = body.rstrip() + "\n"
+        if check:
+            if not path.exists() or path.read_text(encoding="utf8") != text:
+                raise ValueError("Rebuild " + name)
+        else:
+            path.write_text(text, encoding="utf8")
+
+    rows, related, guides = read("papers"), read("related"), read("guides")
+    verify.inputs(rows, related, guides, START, END, FAMILIES, ROLES)
+    primary = [p for p in rows if "Benchmark" in p["role"] or "Method" in p["role"]]
+    lists = {
+        "all": ("VLM 空间推理", rows),
+        "benchmarks": ("评测基准", [r for r in rows if "Benchmark" in r["role"]]),
+        "methods": ("推理方法", [r for r in rows if "Method" in r["role"]]),
+        "analysis": (
+            "综述与分析",
+            [r for r in rows if r["role"] in ("Survey", "Analysis")],
         ),
-        "Within each month, month-only records follow the dated entries. Topic and role tags assist discovery. Code marks inspected repositories with source files. † marks venues reported by authors.",
-    ]
-    if name == "benchmarks":
-        page += [
-            "[Browse the annotated benchmark guide with input types and data links](benchmark-guide.md)"
-        ]
-    if name == "methods":
-        page += [
-            "[Browse the annotated method guide with training and inference dependencies](method-guide.md)"
-        ]
-    page += [sections(subset, catalog, ["Date", "Paper", "Role · scope", "Topics", "Resources"])]
-    write("docs/" + name + ".md", "\n\n".join(page))
-
-for k in ["benchmark", "method"]:
-    subset = [r for r in rows if r[k]]
-    if k == "benchmark":
-        title = "Benchmark guide"
-        desc = "Start with the visual evidence required by the question. Data links sometimes contain annotations, examples or a collection. Source imagery may require separate access."
-        heads = [
-            "Date",
-            "Benchmark ↗ paper",
-            "Inputs",
-            "Scale ↗ source",
-            "What the evaluation measures",
-            "Resources",
-        ]
-
-        def fmt(r):
-            return [
-                r["date"],
-                link(r["benchmark"], r["paper"]),
-                md(r["inputs"]),
-                link(r["size"], r["size_source"]),
-                md(r["evaluation"]),
-                refs(r) or "—",
-            ]
-    else:
-        title = "Method guide"
-        desc = "Look for the stage at which geometry enters a method. A training teacher, an inference-time encoder and ground-truth poses imply different costs. Implementation links indicate visible source files, which may cover only part of the pipeline."
-        heads = ["Date", "Method ↗ paper", "Mechanism", "How it works", "Resources"]
-
-        def fmt(r):
-            return [
-                r["date"],
-                link(r["method"], r["paper"]),
-                md(r["mechanism"]),
-                md(r["approach"]),
-                refs(r) or "—",
-            ]
-
+        "code": ("代码", [r for r in rows if r["code"]]),
+        "related": ("Related work · 相邻研究", related),
+    }
+    for i, filename in enumerate(("README.md", "README.zh-CN.md")):
+        write(filename, homepage(primary, i))
+    for name, (title, subset) in lists.items():
+        if name not in ("benchmarks", "methods"):
+            write(f"docs/{name}.md", list_page(name, title, subset))
+    write("docs/venues.md", venues(rows))
+    for kind in ["benchmark", "method"]:
+        write(f"docs/{kind}-guide.md", guide(rows, guides, kind))
+    foundations = read("foundations")
     write(
-        "docs/" + k + "-guide.md",
+        "docs/foundations.md",
         "\n\n".join(
             [
-                "# " + title,
-                home,
-                f"**{len(subset)} selected papers.** " + desc,
-                sections(subset, fmt, heads),
+                "# Foundations before 26 June 2024",
+                HOME,
+                table(
+                    ["Paper", "Contribution", "Resources"],
+                    [
+                        [
+                            link(r["name"], r["paper"]),
+                            md(r["note"]),
+                            link("Project", r["project"]) or "—",
+                        ]
+                        for r in foundations
+                    ],
+                ),
             ]
         ),
     )
+    write("data/papers.bib", bibliography(rows))
+    write("index.html", viewer(rows, related, guides))
+    atlas.render(rows, write)
+    verify.outputs(ROOT, rows, lists)
+    print(", ".join(f"{key} {len(v)}" for key, (_, v) in lists.items()))
 
-lines = [
-    "# Foundations before 26 June 2024",
-    "",
-    home,
-    "",
-    "These historical references are outside the main counts. B indicates a benchmark, M a method, and B+M both. Dates here use month precision.",
-    "",
-    "| Month | Name ↗ paper | Role | Contribution | Link |",
-    "|---|---|---|---|---|",
-]
-for r in old:
-    lines.append(
-        "| "
-        + " | ".join(
-            [
-                r["date"],
-                link(r["name"], r["paper"]),
-                r["role"],
-                md(r["note"]),
-                link("Project", r["project"]),
-            ]
-        )
-        + " |"
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument(
+        "--check", action="store_true", help="Fail if any generated file is stale"
     )
-write("docs/foundations.md", "\n".join(lines))
-counts = Counter(r["scope"] for r in rows)
-counts.update({k: len(v[1]) for k, v in groups.items()})
-counts.update(
-    {
-        "both": sum("+" in r["role"] for r in rows),
-        "bg": sum(bool(r["benchmark"]) for r in rows),
-        "mg": sum(bool(r["method"]) for r in rows),
-        "old": len(old),
-    }
-)
-counts.update(
-    {
-        "code": sum(r["repo_kind"] == "code" for r in rows),
-        "matched": sum(bool(r["venue_index"]) for r in rows),
-        "reported": sum(r["venue_basis"] == "author" for r in rows),
-        "families": len(directory.FAMILIES),
-    }
-)
-atlas.render(rows, write)
-directory.render(ROOT, rows, counts, write)
-# Only embed display and search fields. This file opens directly from disk.
-viewer_rows = [
-    dict(
-        {
-            k: v
-            for k, v in r.items()
-            if v
-            and k
-            in {
-                "date",
-                "title",
-                "authors",
-                "paper",
-                "arxiv_v1",
-                "id",
-                "topics",
-                "scope",
-                "role",
-                "benchmark",
-                "method",
-                "mechanism",
-                "approach",
-                "evaluation",
-                "inputs",
-                "size",
-                "size_source",
-                "keywords",
-                "repo_kind",
-                "venue_url",
-            }
-        },
-        family=directory.FAMILIES[r["family"]][0],
-        venue=directory.venue_name(r["venue_index"]),
-        reported=r["venue_basis"] == "author",
-        links=directory.resources(r, full=True),
-    )
-    for r in rows
-]
-js = (
-    json.dumps(viewer_rows, ensure_ascii=False, separators=(",", ":"))
-    .replace("<", r"\u003c")
-    .replace(">", r"\u003e")
-)
-write(
-    "index.html", (ROOT / "tools" / "viewer.html").read_text(encoding="utf8").replace("/* RECORDS */", js)
-)
-if stale:
-    raise SystemExit("Regenerate these files with python3 tools/build.py: " + ", ".join(stale))
-audit.validate(ROOT, rows, groups)
-print("Validated", len(rows), "papers and", len(old), "foundations.")
+    build(cli.parse_args().check)

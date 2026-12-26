@@ -1,176 +1,165 @@
-# Analyses and surveys
+# 综述与分析
 
-[Home](../README.md) · [中文](../README.zh-CN.md) · [Venues](venues.md) · [Code](code.md) · [All papers](all.md) · [Benchmarks](benchmarks.md) · [Methods](methods.md) · [Reviews and analyses](analysis.md) · [Scope](scope.md)
+[Home](../README.md) · [中文](../README.zh-CN.md) · [导读](all.md) · [Search](../index.html)
 
-**46 papers** · 33 core · 13 related
+[2026](#2026) · [2025](#2025) · [2024](#2024)
 
-[2026 (30)](#2026-12) · [2025 (11)](#2025-12) · [2024 (5)](#2024-10)
+## 2026
 
-Within each month, month-only records follow the dated entries. Topic and role tags assist discovery. Code marks inspected repositories with source files. † marks venues reported by authors.
+### 2026-12
 
+- [Where Do Spatial Answers Come From? Tracing Utility Across the Visual Scene](https://arxiv.org/abs/2612.28669)<br>
+  干预目标、墙面与地板的特征，追踪哪些区域实际影响视频空间答案。
+- [Beyond Object-Centric Explanations: A Mechanistic View of Spatial Reasoning in Vision-Language Models](https://arxiv.org/abs/2612.27517)<br>
+  分区改动位置编码和注意力，分辨目标与背景对空间推断的贡献。
+- [Spatial Context Sensitivity after RLVR in Small Vision-Language Models](https://arxiv.org/abs/2612.32788)<br>
+  加入正确或冲突的辅助关系，比较强化学习前后的深度和远近判断。
+- [Mental Chronometry for Vision-Language Models: Claims of Spatial Simulation Need Controlled Cost Curves](https://arxiv.org/abs/2612.10529) · [Project](https://mental-chronometry.github.io)<br>
+  按旋转角度比较推理成本，区分逐步空间模拟与重复尝试。
 
-## 2026-12
+### 2026-11
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2026-12-18 | [Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges](https://arxiv.org/abs/2612.31362) | Survey · related | Video &amp; motion · Embodied &amp; navigation · 3D &amp; metrics | — |
-| 2026-12-16 | [Beyond Object-Centric Explanations: A Mechanistic View of Spatial Reasoning in Vision-Language Models](https://arxiv.org/abs/2612.27517) | Analysis · core | Embodied &amp; navigation · Relations &amp; grounding · Efficiency | — |
+- [HeightProg: Typed Programs over Frozen Sensors for Metric 3D Question Answering on Aerial Images](https://arxiv.org/abs/2611.38730) · [GitHub](https://github.com/Avalon-S/HeightProg) · [Project](https://avalon-s.github.io/HeightProg)<br>
+  单独给视觉语言模型补充高度测量值，分辨高度估算与计算错误。
+- [Seeing Right, Writing Wrong: Where Short Chain-of-Thought Breaks Spatial VQA](https://arxiv.org/abs/2611.28665) · [GitHub](https://github.com/MING-ZCH/seeing-right-writing-wrong) · [Project](https://ming-zch.github.io/seeing-right-writing-wrong)<br>
+  让模型先写出空间关系，再检查错误描述是否压过原图证据。
+- [Where Do Vision-Language Models Get Left and Right? Position-Code Counterfactuals in Qwen2.5-VL, Qwen3-VL and InternVL3](https://arxiv.org/abs/2611.14060) · [GitHub](https://github.com/chen4study-hub/where-vlms-get-left-right)<br>
+  单独镜像不同模块的位置编码，追查模型判断左右的依据。
+- [Co-Occurrence Priors Override Visual Spatial Evidence: Understanding False Alarms in Vision-Language Models for Construction Struck-By Hazard Detection](https://arxiv.org/abs/2611.04112)<br>
+  改变工人与挖掘机的间距，检验共现偏见是否引发碰撞风险误报。
+- [Spatial Reasoning in Multimodal Foundation Models: A Survey of Spatial Understanding in LLMs and VLMs](https://aclanthology.org/2026.aacl-long.67/)<br>
+  按几何、拓扑和空间关系梳理多模态模型的任务与方法。
 
-## 2026-11
+### 2026-10
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2026-11-29 | [Understanding Multimodal Social Interaction Beyond the Image Plane](https://arxiv.org/abs/2611.39981) • MMSI4D | Analysis · related | Embodied &amp; navigation · Video &amp; motion · 3D &amp; metrics | — |
-| 2026-11-10 | [Where Do Vision-Language Models Get Left and Right? Position-Code Counterfactuals in Qwen2.5-VL, Qwen3-VL and InternVL3](https://arxiv.org/abs/2611.14060) | Analysis · core | Relations &amp; grounding · Viewpoint &amp; maps | [Code](https://github.com/chen4study-hub/where-vlms-get-left-right) |
-| 2026-11 | [Spatial Reasoning in Multimodal Foundation Models: A Survey of Spatial Understanding in LLMs and VLMs](https://aclanthology.org/2026.aacl-long.67/) | Survey · core | Embodied &amp; navigation · 3D &amp; metrics · Diagrams &amp; puzzles | AACL 2026 |
-| 2026-11 | [Geo-spatial and Geo-temporal Reasoning in Vision-Language and Large Language Models : A Review](https://aclanthology.org/2026.aacl-long.65/) | Survey · related | Video &amp; motion · Embodied &amp; navigation · Tools &amp; prompting | AACL 2026 |
+- [Towards a Data-Centric Understanding of Spatial Reasoning in Multimodal Large Language Models](https://arxiv.org/abs/2610.19108)<br>
+  从训练数据的来源、标注和构造方式梳理空间推理方法。
+- [What Makes a Good Visual Representation for Spatial Understanding in MLLMs?](https://arxiv.org/abs/2610.17844)<br>
+  对照几何特征融合和蒸馏，比较两者对静态与动态空间问答的作用。
+- [A Decade of PhotoMappers: A Longitudinal Study of Crowdsourced Disaster Photos Geolocalization with Vision-Language Models and Geospatial Reasoning](https://arxiv.org/abs/2610.15403) · [GitHub](https://github.com/bobleegogogo/PhotoMappers-VLM)<br>
+  对照灾害照片、街景与遥感图，区分整体布局和局部地标对定位的作用。
+- [S-Space: Exploring Spatial Workspace in Multimodal Language Models](https://arxiv.org/abs/2610.13527)<br>
+  分开探测物体位置的内部表征与切换视角时的空间变换。
+- [Agentic AI with Structured CoT for Enhancing AI's Spatial Intelligence: Visualization and Reasoning of Rotation](https://arxiv.org/abs/2610.04188)<br>
+  用立体旋转题比较不同的分步提示对视觉语言模型的影响。
 
-## 2026-10
+### 2026-09
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2026-10-13 | [Towards a Data-Centric Understanding of Spatial Reasoning in Multimodal Large Language Models](https://arxiv.org/abs/2610.19108) | Survey · core | Embodied &amp; navigation · Efficiency · Learning &amp; supervision | — |
-| 2026-10-13 | [What Makes a Good Visual Representation for Spatial Understanding in MLLMs?](https://arxiv.org/abs/2610.17844) | Analysis · core | Viewpoint &amp; maps · Video &amp; motion · 3D &amp; metrics | — |
-| 2026-10-09 | [When VLMs Destroy What They Know: Spatial Representations Fall Below Lexical Priors](https://arxiv.org/abs/2610.13910) | Analysis · core | Relations &amp; grounding | — |
-| 2026-10-09 | [S-Space: Exploring Spatial Workspace in Multimodal Language Models](https://arxiv.org/abs/2610.13527) | Analysis · core | Streaming &amp; memory · Viewpoint &amp; maps · 3D &amp; metrics | — |
+- [Who Is Left of Whom? Tracing Spatial Evidence and Role Binding in Relative-Position Reasoning](https://arxiv.org/abs/2609.35486)<br>
+  追踪位置线索和问题中两个物体的角色，检验左右关系为何颠倒。
 
-## 2026-09
+### 2026-08
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2026-09-28 | [Who Is Left of Whom? Tracing Spatial Evidence and Role Binding in Relative-Position Reasoning](https://arxiv.org/abs/2609.35486) | Analysis · core | Relations &amp; grounding | — |
-| 2026-09-28 | [WM-VLM: Probing Internal World Models for Interleaved Visual-Textual Reasoning](https://arxiv.org/abs/2609.34826) | Analysis · core | Viewpoint &amp; maps · Video &amp; motion · 3D &amp; metrics | [Code](https://github.com/yuh-zha/WM-VLM) |
-| 2026-09-04 | [An overview of 3D Vision-Language Models](https://arxiv.org/abs/2609.05583) | Survey · related | 3D &amp; metrics · Embodied &amp; navigation | [Code](https://github.com/usmarcv/Tutorial-3DVLMs) · [Project](https://usmarcv.github.io/Tutorial-3DVLMs) |
+- [Grounding Isn't Knowing: Do VLMs Need Object Localization for Spatial Reasoning?](https://arxiv.org/abs/2608.23074)<br>
+  干预定位相关的视觉特征，观察物体关系判断是否随之改变。
+- [Can Vision-Language Models Assess Proxemic Risk from Egocentric Robot Images?](https://arxiv.org/abs/2608.12515)<br>
+  从机器人第一人称画面判断人与机器人的间距是否带来风险。
+- [Spatial intelligence in vision-language models: a comprehensive survey](https://link.springer.com/article/10.1007/s10462-026-11671-x) · [GitHub](https://github.com/vulab-AI/Awesome-Spatial-VLMs)<br>
+  梳理视觉语言模型的空间任务、常见错误与改进方法。
+- [When Memory Lies: An Empirical Study of Spatial Memory Staleness in VLM Agents](https://arxiv.org/abs/2608.04574)<br>
+  动态改变网格环境，检查模型能否识别过期的空间记忆并调整路线。
 
-## 2026-08
+### 2026-07
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2026-08-16 | [Toward AI-Friendly Cartography: Understanding How Color Design Influences Foundation Model Spatial Reasoning on Sequential Choropleth Maps](https://arxiv.org/abs/2608.15736) | Analysis · related | Learning &amp; supervision | — |
-| 2026-08-12 | [Can Vision-Language Models Assess Proxemic Risk from Egocentric Robot Images?](https://arxiv.org/abs/2608.12515) | Analysis · related | Viewpoint &amp; maps · Embodied &amp; navigation · Relations &amp; grounding | — |
-| 2026-08-11 | [Spatial intelligence in vision-language models: a comprehensive survey](https://link.springer.com/article/10.1007/s10462-026-11671-x) | Survey · core | 3D &amp; metrics · Viewpoint &amp; maps · Relations &amp; grounding | Artificial Intelligence Review · [Code](https://github.com/vulab-AI/Awesome-Spatial-VLMs) |
-| 2026-08-05 | [When Memory Lies: An Empirical Study of Spatial Memory Staleness in VLM Agents](https://arxiv.org/abs/2608.04574) | Analysis · core | Streaming &amp; memory · Embodied &amp; navigation · Relations &amp; grounding | — |
+- [Visual Credit Audit for Multimodal Spatial Reasoning](https://arxiv.org/abs/2607.27069) · [GitHub](https://github.com/SouthWinter/VCA)<br>
+  对照有图与无图的二选一回答，区分猜对和依靠图像作出的判断。
 
-## 2026-07
+### 2026-06
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2026-07-29 | [Visual Credit Audit for Multimodal Spatial Reasoning](https://arxiv.org/abs/2607.27069) • Visual Credit Audit (VCA) | Analysis · core | Relations &amp; grounding | [Code](https://github.com/SouthWinter/VCA) |
+- [Decodable Is Not Grounded: A Vision-Ablation Arbiter for VLM Spatial Reasoning](https://arxiv.org/abs/2606.31257)<br>
+  用灰图替换原图，区分内部空间信号来自视觉证据还是既有偏见。
+- [SpaCE: Rethinking Spatial Capacity and Generalization in Multi-Frame Multimodal Large Language Models](https://arxiv.org/abs/2606.23717)<br>
+  从理论上分析多帧输入条件下的空间推理能力、样本需求与泛化。
+- [Mechanistic Diagnostics of Spatial Lexical Bias in Multimodal Large Language Model Spatial Reasoning](https://arxiv.org/abs/2606.01914)<br>
+  在空间二选一问题中增加干扰选项，定位语言模块的方位词偏好。
 
-## 2026-06
+### 2026-04
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2026-06-01 | [Mechanistic Diagnostics of Spatial Lexical Bias in Multimodal Large Language Model Spatial Reasoning](https://arxiv.org/abs/2606.01914) | Analysis · core | Relations &amp; grounding | [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.2575/) |
+- [Chain-of-Thought Degrades Visual Spatial Reasoning Capabilities of Multimodal LLMs](https://arxiv.org/abs/2604.16060)<br>
+  在十三个空间基准上比较直接作答和先用文字逐步推理的结果。
+- [Semantic Richness or Geometric Reasoning? The Fragility of VLM's Visual Invariance](https://arxiv.org/abs/2604.01848)<br>
+  旋转和缩放目标，检验模型能否在几何变换后认出同一物体。
 
-## 2026-05
+### 2026-03
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2026-05-27 | [Which Pretraining Paradigm Better Serves Spatial Intelligence? An Empirical Comparison of Vision-Language and Video Generation Models](https://arxiv.org/abs/2605.28132) | Analysis · core | Video &amp; motion · 3D &amp; metrics · Learning &amp; supervision | [Code](https://github.com/om-ai-lab/Probing-VLM-VGM) |
-| 2026-05-19 | [Mechanisms of Object Localization in Vision-Language Models](https://arxiv.org/abs/2605.19792) | Analysis · related | Relations &amp; grounding | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Schaumloffel_Mechanisms_of_Object_Localization_in_Vision-Language_Models_CVPR_2026_paper.html) |
-| 2026-05-14 | [Exploring Bottlenecks in VLM-LLM Navigation: How 3D Scene Understanding Capability Impacts Zero-Shot VLN](https://arxiv.org/abs/2605.14801) | Analysis · related | Embodied &amp; navigation · 3D &amp; metrics · Relations &amp; grounding | — |
-| 2026-05-08 | [Uncovering and Shaping the Latent Representation of 3D Scene Topology in Vision-Language Models](https://arxiv.org/abs/2605.07148) | Analysis · core | 3D &amp; metrics · Diagrams &amp; puzzles · Viewpoint &amp; maps | [NeurIPS 2026](https://openreview.net/forum?id=wSSsA6iviw) · [Code](https://github.com/pittisl/vlm-latent-shaping) |
+- [The Dual Mechanisms of Spatial Variable Binding in Vision-Language Models](https://arxiv.org/abs/2603.22278)<br>
+  分别追踪视觉编码器中的物体布局和语言模块中的抽象空间关系。
+- [CREG: Compass Relational Evidence Graph for Characterizing Directional Structure in VLM Spatial-Reasoning Attribution](https://arxiv.org/abs/2603.20475)<br>
+  对照物体间的实际方向，检查归因热图是否保留了相对方位。
+- [Evaluating VLMs' Spatial Reasoning Over Robot Motion: A Step Towards Robot Planning with Motion Preferences](https://arxiv.org/abs/2603.13100)<br>
+  从机器人运动轨迹判断与物体的间距和路径形态是否符合用户要求。
+- [Visuospatial Perspective Taking in Multimodal Language Models](https://arxiv.org/abs/2603.23510)<br>
+  代入画面中另一名观察者的视角，推断对方所见的场景。
 
-## 2026-04
+### 2026-02
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2026-04-02 | [Semantic Richness or Geometric Reasoning? The Fragility of VLM's Visual Invariance](https://arxiv.org/abs/2604.01848) | Analysis · core | 3D &amp; metrics · Relations &amp; grounding · Tools &amp; prompting | — |
+- [When More Is Less: A Systematic Analysis of Spatial and Commonsense Information for Visual Spatial Reasoning](https://arxiv.org/abs/2602.21619)<br>
+  分别补充空间线索和常识，检查哪些提示反而干扰位置关系判断。
+- [Can Vision-Language Models See Squares? Text-Recognition Mediates Spatial Reasoning Across Three Model Families](https://arxiv.org/abs/2602.15950)<br>
+  对照文字和实心方格两种标记，检验网格定位有多依赖文字识别。
+- [Towards Understanding Multimodal Fine-Tuning: Spatial Features](https://arxiv.org/abs/2602.08713)<br>
+  对比多模态微调前后的内部特征，找出编码空间关系的部分。
 
-## 2026-03
+### 2026-01
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2026-03-23 | [The Dual Mechanisms of Spatial Variable Binding in Vision-Language Models](https://arxiv.org/abs/2603.22278) | Analysis · core | Relations &amp; grounding | — |
-| 2026-03-13 | [Evaluating VLMs' Spatial Reasoning Over Robot Motion: A Step Towards Robot Planning with Motion Preferences](https://arxiv.org/abs/2603.13100) | Analysis · core | Video &amp; motion · Embodied &amp; navigation · 3D &amp; metrics | — |
-| 2026-03-04 | [Visuospatial Perspective Taking in Multimodal Language Models](https://arxiv.org/abs/2603.23510) | Analysis · core | Viewpoint &amp; maps · Relations &amp; grounding | — |
+- [Left-Right Symmetry Breaking in CLIP-style Vision-Language Models Trained on Synthetic Spatial-Relation Data](https://arxiv.org/abs/2601.12809)<br>
+  在一维图像上拆解位置编码与注意力对左右关系判断的作用。
+- [Linear Mechanisms for Spatiotemporal Reasoning in Vision Language Models](https://arxiv.org/abs/2601.12626) · [GitHub](https://github.com/Raphoo/linear-mech-vlms)<br>
+  追踪物体坐标如何编码到文字表征中，并用于后续时空推断。
+- [The Spatial Blindspot of Vision-Language Models](https://arxiv.org/abs/2601.09954) · [Version](https://arxiv.org/abs/2603.12545)<br>
+  在同一模型中替换视觉编码器和位置编码，比较相对位置与布局判断。
 
-## 2026-02
+## 2025
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2026-02-25 | [When More Is Less: A Systematic Analysis of Spatial and Commonsense Information for Visual Spatial Reasoning](https://arxiv.org/abs/2602.21619) | Analysis · core | Embodied &amp; navigation · Relations &amp; grounding · Tools &amp; prompting | — |
-| 2026-02-17 | [Can Vision-Language Models See Squares? Text-Recognition Mediates Spatial Reasoning Across Three Model Families](https://arxiv.org/abs/2602.15950) | Analysis · core | Relations &amp; grounding | — |
+### 2025-11
 
-## 2026-01
+- [Solving Spatial Supersensing Without Spatial Supersensing](https://arxiv.org/abs/2511.16655) · [GitHub](https://github.com/bethgelab/supersanity)<br>
+  让视频重复经过同一房间，检查跨场景回忆与累计计数是否可靠。
+- [Spatial Reasoning in Multimodal Large Language Models: A Survey of Tasks, Benchmarks and Methods](https://arxiv.org/abs/2511.15722)<br>
+  对照多模态大模型空间推理的任务定义、数据和评测方法。
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2026-01-18 | [Linear Mechanisms for Spatiotemporal Reasoning in Vision Language Models](https://arxiv.org/abs/2601.12626) | Analysis · core | Video &amp; motion · 3D &amp; metrics · Relations &amp; grounding | [ICLR 2026](https://openreview.net/forum?id=2zXRGiorSu) · [Code](https://github.com/Raphoo/linear-mech-vlms) |
+### 2025-10
 
-## 2025-12
+- [Multimodal Spatial Reasoning in the Large Model Era: A Survey and Benchmarks](https://arxiv.org/abs/2510.25760) · [Project](https://github.com/zhengxuJosh/Awesome-Multimodal-Spatial-Reasoning)<br>
+  串联二维关系判断、场景布局推断与三维空间操作。
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2025-12-20 | [Investigating Spatial Attention Bias in Vision-Language Models](https://arxiv.org/abs/2512.18231) | Analysis · related | Tools &amp; prompting | — |
+### 2025-09
 
-## 2025-11
+- [Visual serial processing deficits explain divergences in human and VLM reasoning](https://arxiv.org/abs/2509.25142)<br>
+  改变图形推理、计数和心理旋转需要的观察步骤，对照人类与模型表现。
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2025-11-20 | [Solving Spatial Supersensing Without Spatial Supersensing](https://arxiv.org/abs/2511.16655) • NoSense / VSI-SUPER / VSC-Repeat | Analysis · core | Streaming &amp; memory · Video &amp; motion | [Code](https://github.com/bethgelab/supersanity) |
-| 2025-11-14 | [Spatial Reasoning in Multimodal Large Language Models: A Survey of Tasks, Benchmarks and Methods](https://arxiv.org/abs/2511.15722) | Survey · core | Streaming &amp; memory · Viewpoint &amp; maps · Video &amp; motion | — |
+### 2025-08
 
-## 2025-10
+- [How Well Do Vision--Language Models Understand Cities? A Comparative Study on Spatial Reasoning from Street-View Images](https://arxiv.org/abs/2508.21565)<br>
+  从城市街景推断物体间的空间关系，比较否定和反事实提问的难度。
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2025-10-29 | [Multimodal Spatial Reasoning in the Large Model Era: A Survey and Benchmarks](https://arxiv.org/abs/2510.25760) | Survey · core | Viewpoint &amp; maps · Video &amp; motion · Embodied &amp; navigation | [GitHub](https://github.com/zhengxuJosh/Awesome-Multimodal-Spatial-Reasoning) |
+### 2025-07
 
-## 2025-08
+- [Testing Spatial Intuitions of Humans and Large Language and Multimodal Models in Analogies](https://aclanthology.org/2025.analogyangle-1.9/)<br>
+  对比人、语言模型和视觉语言模型对空间类比的生成与理解。
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2025-08-29 | [How Well Do Vision--Language Models Understand Cities? A Comparative Study on Spatial Reasoning from Street-View Images](https://arxiv.org/abs/2508.21565) | Analysis · core | 3D &amp; metrics · Learning &amp; supervision · Tools &amp; prompting | — |
+### 2025-04
 
-## 2025-07
+- [Scaling and Beyond: Advancing Spatial Reasoning in MLLMs Requires New Recipes](https://arxiv.org/abs/2504.15037)<br>
+  对照不同规模模型的空间推理表现，分析扩大模型规模的局限。
+- [How to Enable LLM with 3D Capacity? A Survey of Spatial Reasoning in LLM](https://arxiv.org/abs/2504.05786)<br>
+  对照单图、多视图与点云输入，梳理多模态模型的三维空间推理。
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2025-07-28 | [Reconstructing 4D Spatial Intelligence: A Survey](https://arxiv.org/abs/2507.21045) | Survey · related | Video &amp; motion · Viewpoint &amp; maps · Embodied &amp; navigation | [GitHub](https://github.com/yukangcao/Awesome-4D-Spatial-Intelligence) |
+### 2025-03
 
-## 2025-05
+- [Beyond Semantics: Rediscovering Spatial Awareness in Vision-Language Models](https://arxiv.org/abs/2503.17349)<br>
+  改变视觉标记的排列，追踪位置信息在模型内部如何传递。
+- [Decoupling the components of geometric understanding in Vision Language Models](https://arxiv.org/abs/2503.03840)<br>
+  对照人类和模型对基础几何概念的理解，检验心像旋转带来的影响。
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2025-05-03 | [Beyond Recognition: Evaluating Visual Perspective Taking in Vision Language Models](https://arxiv.org/abs/2505.03821) | Analysis · core | Viewpoint &amp; maps · Embodied &amp; navigation · 3D &amp; metrics | [CVPR Findings 2026](https://cvpr.thecvf.com/virtual/2026/poster/40682) |
+### 2025-02
 
-## 2025-04
+- [Exploring Spatial Language Grounding Through Referring Expressions](https://arxiv.org/abs/2502.04359) · [Version](https://arxiv.org/abs/2511.06146)<br>
+  用含否定和多重空间关系的指代表达，区分方向、邻近与拓扑推断。
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2025-04-14 | [A Survey of Large Language Model-Powered Spatial Intelligence Across Scales: Advances in Embodied Agents, Smart Cities, and Earth Science](https://arxiv.org/abs/2504.09848) | Survey · related | Embodied &amp; navigation · Streaming &amp; memory · Diagrams &amp; puzzles | — |
-| 2025-04-08 | [How to Enable LLM with 3D Capacity? A Survey of Spatial Reasoning in LLM](https://arxiv.org/abs/2504.05786) | Survey · related | 3D &amp; metrics · Embodied &amp; navigation · Relations &amp; grounding | [IJCAI 2025](https://ijcai.org/proceedings/2025/1200) |
+## 2024
 
-## 2025-03
+### 2024-09
 
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2025-03-03 | [Why Is Spatial Reasoning Hard for VLMs? An Attention Mechanism Perspective on Focus Areas](https://arxiv.org/abs/2503.01773) • ADAPTVIS | Analysis · core | Viewpoint &amp; maps · Embodied &amp; navigation · Relations &amp; grounding | [ICML 2025](https://openreview.net/forum?id=k7vcuqLK4X) · [Code](https://github.com/shiqichen17/AdaptVis) |
-
-## 2025-02
-
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2025-02-04 | [Exploring Spatial Language Grounding Through Referring Expressions](https://arxiv.org/abs/2502.04359) • Also indexed as 2511.06146 · Referring Expressions as a Lens into Spatial Language Grounding in Vision-Language Models | Analysis · core | Relations &amp; grounding | [AACL 2025](https://aclanthology.org/2025.ijcnlp-long.183/) · [Other version](https://arxiv.org/abs/2511.06146) |
-
-## 2024-10
-
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2024-10-22 | [Do Vision-Language Models Represent Space and How? Evaluating Spatial Frame of Reference Under Ambiguities](https://arxiv.org/abs/2410.17385) | Analysis · core | Viewpoint &amp; maps · Relations &amp; grounding | [ICLR 2025](https://openreview.net/forum?id=84pDoCD4lH) |
-
-## 2024-09
-
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2024-09-20 | [Failures in Perspective-taking of Multimodal AI Systems](https://arxiv.org/abs/2409.13929) | Analysis · core | Viewpoint &amp; maps | — |
-| 2024-09-05 | [Lexicon3D: Probing Visual Foundation Models for Complex 3D Scene Understanding](https://arxiv.org/abs/2409.03757) | Analysis · related | 3D &amp; metrics · Viewpoint &amp; maps · Video &amp; motion | [NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/8c67fc501a50977947c5bebbc39ca8f6-Abstract-Conference.html) · [Code](https://github.com/YunzeMan/Lexicon3D) · [Project](https://yunzeman.github.io/lexicon3d) |
-| 2024-09-02 | [Seeing Through Their Eyes: Evaluating Visual Perspective Taking in Vision Language Models](https://arxiv.org/abs/2409.12969) | Analysis · core | Viewpoint &amp; maps | — |
-
-## 2024-08
-
-| Date | Paper | Role · scope | Topics | Resources |
-|---|---|---|---|---|
-| 2024-08 | [Exploring Spatial Schema Intuitions in Large Language and Vision Models](https://aclanthology.org/2024.findings-acl.365/) | Analysis · core | Embodied &amp; navigation | ACL Findings 2024 · [Code](https://github.com/PhilWicke/Image-Schemas-in-LLMs) · [Project](https://cisnlp.github.io/Spatial_Schemas) |
+- [Failures in Perspective-taking of Multimodal AI Systems](https://arxiv.org/abs/2409.13929)<br>
+  借用发展心理学的换位实验，检查模型能否推断另一观察者所见。

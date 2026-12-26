@@ -1,0 +1,83 @@
+id,kind,name,description,scale,source
+2612.41456,method,Uspace,"StreamLink connects incoming patches to earlier frames, and shared hidden states support depth, camera pose, answer timing and question answering.",,
+2612.40503,method,PlanePruner,"The VSI-Bench pipeline estimates depth and camera parameters with LingBot-Map, learns geometry-aware feature updates and pools patches on shared planes.",,
+2612.30223,method,LSM-VLM,The system retrieves an observed view when available and calls a world model to generate missing viewpoints along a planned route.,,
+2612.19776,method,Spatial-VCD,"In the reported ScanNet profile, VGGT processes all 32 frames while the VLM vision encoder processes four keyframes and the language model receives compact updates for the other 28.",,
+2612.06846,method,SMVP,The method preserves distinctive cross-view matches and removes repeated content without camera poses or an external geometry model.,,
+2612.00948,benchmark,HiSpace,"Tracks people, gaze, object manipulation and paths to infer future or counterfactual outcomes.","6,000 questions · 23.3 h",https://arxiv.org/abs/2612.00948
+2611.25865,benchmark,ProSpace-Bench,Tests whether a model can identify when enough evidence has arrived to answer a spatial question.,"3,636 episodes · 9 tasks",https://arxiv.org/html/2611.25865
+2611.02026,benchmark,ReconSpatial,Scores relative layout and metric placement separately when reconstructing objects in one coordinate frame.,"1,388 atomic items · 840 reconstructions · 346 navigation episodes",https://arxiv.org/html/2611.02026
+2610.26659,benchmark,SpatialScout,Tests whether an agent can explore rooms and map target objects with metric 3D boxes.,"3,140 targets · 80 scenes",https://arxiv.org/abs/2610.26659
+2610.13790,benchmark,OccludeBench,Contrasts recovery of hidden objects from shadows or reflections with inference from scene context.,378 images,https://arxiv.org/html/2610.13790
+2610.12355,method,GPD,"The teacher gets routed depth, semantic or overhead cues and the reference answer, while only incorrect trajectories receive the extra distillation loss.",,
+2610.04139,benchmark,SpatialMind-2K,"Tests distances, motion directions and spatial relations during and beyond the observed clip.","2,000 questions · 357 clips",https://arxiv.org/html/2610.04139
+2609.37055,method,Spatial-OPSD,A teacher with geometry from perception and reconstruction tools supervises student-generated tokens during training without answer labels.,,
+2609.24727,benchmark,ReSTI,"Rechecks spatiotemporal judgments against corrected timestamps, coordinate frames and units.","1,782 retained questions",https://arxiv.org/abs/2609.24727
+2609.01059,benchmark,Dyn-3D,Separates camera motion from changes in image appearance through controlled counterfactual scenes.,"16,063 questions · 835 videos",https://arxiv.org/html/2609.01059
+2608.21832,benchmark,GUI-Primitives,Changes only the relation in paired instructions to distinguish object localization from relational selection.,994 items · 7 relations,https://arxiv.org/abs/2608.21832
+2608.10864,method,MVRD,The student learns pairwise patch similarities from a geometry teacher and can run without the teacher at inference.,,
+2607.08970,benchmark,MultiView-Bench,Tests whether object positions from different viewpoints can be integrated in a fixed world frame.,500 main trials · 5 variants,https://arxiv.org/html/2607.08970
+2607.00491,benchmark,MindEdit-Bench,Tests how moving or rotating an object would change spatial relations and visibility across views.,"1,003 questions · 120 scenes",https://arxiv.org/abs/2607.00491
+2606.27876,benchmark,SpatialUAV,"Tests spatial relations, motion and correspondence between aerial and ground observations.","4,331 instances · 14 tasks",https://arxiv.org/abs/2606.27876
+2606.11568,benchmark,4DP-QA-Bench,Compares image-plane tracking with motion in a fixed reference frame to disentangle camera and object movement.,"≈2,200 test samples",https://arxiv.org/abs/2606.11568
+2606.06891,method,Stream3D-VLM,"The model fuses incoming geometric features with video tokens, compresses them by voxel and learns when to answer during a stream.",,
+2606.03890,benchmark,OVO-S-Bench,Tests whether models retain spatial evidence beyond the current view and integrate it into a scene map.,"1,680 questions · 348 videos",https://arxiv.org/abs/2606.03890
+2605.31148,benchmark,SpatialAct,Compares single-step error correction with iterative action refinement from visual feedback.,"4,355 questions · 333 scenes",https://tianhui-liu.github.io/projects/SpatialAct/
+2605.17070,benchmark,EPIC-Bench,"Tests fine-grained visual grounding for target localization, navigation and manipulation.","≈6,600 image–text–mask triples · 23 tasks",https://arxiv.org/abs/2605.17070
+2604.24300,benchmark,ReVSI,Checks which spatial questions are answerable from the actual frames shown at each sampling budget.,381 scenes · 5 datasets,https://arxiv.org/abs/2604.24300
+2603.12255,method,Spatial-TTT,The model learns from dense 3D descriptions and updates a subset of weights over video chunks alongside sliding-window attention.,,
+2603.03944,benchmark,SCP-Bench,Tests whether observed events support inferences about unseen past or future spatial states.,"2,500 questions · 1,181 videos",https://arxiv.org/abs/2603.03944
+2602.20901,benchmark,SpatiaLQA,Tests how object relations constrain the order of steps in a physical task.,"9,605 questions · 241 scenes",https://arxiv.org/abs/2602.20901
+2602.07864,benchmark,SSI-Bench,"Requires ranking components using geometry, connectivity and physical constraints.","1,000 ranking questions",https://arxiv.org/abs/2602.07864
+2602.03916,benchmark,SpatiaLab,"Tests position, depth, occlusion, orientation, scale, navigation and 3D geometry in varied scenes.","1,400 questions · 30 tasks",https://arxiv.org/abs/2602.03916
+2601.14339,benchmark,CityCube,"Tests spatial reasoning across camera movements and viewpoints from vehicles, drones and satellites.","5,022 questions · 5 dimensions",https://arxiv.org/abs/2601.14339
+2601.13029,method,Think3D,"The agent manipulates a reconstructed scene using camera poses as anchors, and Think3D-RL learns tool use from final-answer rewards.",,
+2512.23365,benchmark,SpatialMosaic-Bench,Requires combining fragmented observations when occlusion or small overlaps hide parts of a scene.,1M questions · 11 tasks,https://arxiv.org/abs/2512.23365
+2512.10863,benchmark,MMSI-Video-Bench,"Tests scene construction, motion, planning and prediction within and across videos.","1,106 questions · 1,278 clips",https://arxiv.org/abs/2512.10863
+2511.21688,method,G²VLM,The model first trains a geometry expert with 3D annotations and then jointly trains both experts with shared attention.,,
+2511.21471,benchmark,SpatialBench,"Uses 15 tasks to trace how perception, symbolic reasoning and causal inference support planning.","3,193 questions · 117 videos",https://arxiv.org/html/2511.21471
+2511.20644,method,VLM²,A sliding window retains recent observations while a fixed-capacity bank consolidates 3D-aware features for later retrieval.,,
+2511.13269,benchmark,SpatialSky-Bench,"Tests distance, height and landing safety from aerial perspectives.","≈1,000 questions · 13 tasks",https://arxiv.org/html/2511.13269
+2511.04670,benchmark,VSI-SUPER,Tests long-range spatial recall and continuous counting as new observations arrive.,10–240 min recall · 10–120 min counting,https://arxiv.org/html/2511.04670
+2511.04670,method,Cambrian-S,The study trains on VSI-590K and separately tests a memory system that uses prediction errors to identify event boundaries.,,
+2510.27606,method,Spatial-SSRL,"Patch transformations, depth ordering and relative 3D positions supply automatically verifiable answers from RGB or RGB-D inputs.",,
+2510.22340,benchmark,DynaSolidGeo,Varies solid geometry problems and scores intermediate reasoning as well as answers. The data link provides samples.,503 seed questions,https://arxiv.org/abs/2510.22340
+2510.08531,method,SpatialLadder,"The curriculum starts with object localization, adds spatial tasks across images and video, and ends with reinforcement learning from verifiable rewards.",,
+2509.25390,benchmark,SpinBench,"Tests relative pose, rotation and changes of viewpoint with one or more objects.","2,599 questions",https://arxiv.org/html/2509.25390
+2509.18905,benchmark,SIBench,"Groups 23 task settings into perception, spatial understanding and planning.",23 task settings,https://arxiv.org/abs/2509.18905
+2509.17664,benchmark,MSMU-Bench,Measures accuracy on quantitative spatial questions about physical dimensions and distances.,"≈1,000 held-out questions",https://arxiv.org/pdf/2509.17664#page=6
+2509.06266,benchmark,Ego3D-Bench,Tests object relations and metric distances across images from a moving observer.,"8,600+ questions",https://arxiv.org/abs/2509.06266
+2508.14160,benchmark,RynnEC-Bench,"Tests object properties, region segmentation and spatial judgments in camera and world coordinates.",22 tasks · 10 held-out homes,https://arxiv.org/html/2508.14160
+2506.21458,benchmark,MindCube,"Tests cognitive mapping, perspective shifts and hypothetical movements from limited observations.","21,154 questions · 3,268 images",https://arxiv.org/abs/2506.21458
+2506.21458,method,MindCube,Joint training teaches the model to construct a cognitive map from limited views and use it to answer questions about unseen space.,,
+2506.04308,benchmark,RefSpatial-Bench,Requires locating an interaction point from an instruction that combines several spatial relations.,100 localization + 100 placement queries,https://arxiv.org/html/2506.04308
+2506.03135,benchmark,OmniSpatial,"Covers dynamics, relational logic, spatial interaction and perspective taking.","8,400+ questions · 50 subcategories",https://arxiv.org/abs/2506.03135
+2505.23764,benchmark,MMSI-Bench,"Requires matching overlapping views and reasoning about how objects, cameras and scenes change.","1,000 multiple-choice questions",https://arxiv.org/abs/2505.23764
+2505.23747,method,Spatial-MLLM,"A VGGT backbone supplies structural features alongside a 2D visual encoder, and geometry also guides frame selection at inference.",,
+2505.21500,benchmark,ViewSpatial-Bench,Contrasts directions in the camera frame with directions from a person's viewpoint.,"5,712 test samples · 5 tasks",https://arxiv.org/html/2505.21500
+2505.20728,benchmark,Jigsaw-Puzzles,Tests whether models can recover spatial structure and order from scrambled image patches.,"1,100 images · 5 tasks",https://arxiv.org/abs/2505.20728
+2505.20279,method,VLM-3R,A CUT3R encoder supplies geometry tokens from monocular video for fusion with visual features during spatial instruction tuning.,,
+2505.05456,benchmark,SITE,"Tests spatial visualization and orientation across static scenes, viewpoint changes and motion.","4,260 image questions · 3,808 video questions",https://arxiv.org/html/2505.05456
+2505.00788,method,SpatialLLM,Training pairs questions about object positions and orientations with conversations about more complex 3D relationships.,,
+2504.20024,method,SpatialReasoner,"The model predicts object locations and orientations, computes distances or angles, and uses these intermediate values to answer questions.",,
+2504.15280,benchmark,All-Angles Bench,"Tests object matching, relative position and camera pose across partially overlapping views.","2,100+ questions · 90 scenes",https://arxiv.org/abs/2504.15280
+2504.01805,method,SpaceR,The training procedure extends GRPO to encourage layout inference on video questions and mixes in general multimodal examples.,,
+2503.23765,benchmark,STI-Bench,"Tests estimates and predictions of object pose, displacement and motion in robot and driving scenes.","2,064 questions · 8 tasks",https://arxiv.org/pdf/2503.23765#page=3
+2503.22976,method,SPAR,The authors derive spatial questions from 3D ground truth and train on image inputs for single-view and multi-view reasoning.,,
+2503.12542,method,ST-Think / ST-R1,Long reasoning traces initialize the model before a GRPO stage that incorporates reverse reasoning on spatial and temporal tasks.,,
+2502.11859,benchmark,BSA,"Tests perception, spatial relations, orientation, mental rotation and visualization in nine experiments.",9 experiments · 5 abilities,https://arxiv.org/abs/2502.11859
+2502.03214,benchmark,iVISPAR,Requires planning and executing a sequence of tile moves to reach a target layout.,300 boards · 3 modalities,https://arxiv.org/html/2502.03214
+2501.10074,method,SpatialCoT,The model learns to connect image and language cues with coordinates before grounding multi-step navigation and manipulation plans.,,
+2412.14171,benchmark,VSI-Bench,"Measures counting, metric estimation, relative layout, routes and appearance order from a walkthrough.","5,130 questions · 288 scenes",https://huggingface.co/datasets/nyu-visionx/VSI-Bench
+2412.12693,benchmark,SPHERE,"Builds from basic relations to combined judgments involving proximity, viewpoints and physical constraints.","2,285 questions",https://arxiv.org/html/2412.12693
+2412.07825,benchmark,3DSRBench,"Tests 3D height, location and orientation under common and unusual camera viewpoints.","2,772 questions · 12 types",https://arxiv.org/abs/2412.07825
+2412.07755,benchmark,SAT Real,Asks how spatial relationships change when the camera or an object moves.,150 real-image questions,https://arxiv.org/abs/2412.07755
+2412.07755,method,SAT,Training questions cover static relations and how they change when either the observer or an object moves.,,
+2411.16537,benchmark,RoboSpatial-Home,"Tests spatial configuration, placement context and whether objects fit in available space.",350 questions,https://arxiv.org/html/2411.16537
+2411.16537,method,RoboSpatial,"Indoor and tabletop scans support instruction tuning on spatial relationships from observer, object and world perspectives.",,
+2409.09788,benchmark,Q-Spatial Bench,Asks for real-world sizes and distances from visual reference objects.,271 questions · 5 categories,https://arxiv.org/abs/2409.09788
+2409.09788,method,SpatialPrompt,A zero-shot prompt asks the model to use a visible object as a scale reference for estimating size or distance.,,
+2409.00255,benchmark,MAPWise,Tests how well models read geographic regions and compare values across a map.,"3,000 questions · 3 regions",https://arxiv.org/abs/2409.00255
+2408.00754,method,Coarse Correspondences,An external tracker marks corresponding objects across frames or viewpoints for a multimodal model without task-specific fine-tuning.,,
+2407.14133,method,ZeroVLM,"Zero-1-to-3 synthesizes additional viewpoints from one image, and a view prompt guides the model through spatial comparisons.",,
+2407.01863,benchmark,VSP,"Separates perception errors from planning errors in mazes, block arrangements, collisions and routes.","4,400 questions · 10 tasks",https://arxiv.org/html/2407.01863

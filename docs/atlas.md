@@ -2,21 +2,19 @@
 
 [Home](../README.md) · [中文](../README.zh-CN.md) · [Full chronology](all.md)
 
-## Paper tree
+## Paper tree · [中文](../assets/paper-tree.zh-CN.svg)
 
 ![Branches of spatial reasoning research](../assets/paper-tree.svg)
-
-Each branch illustrates a mechanism. A paper can contribute to several branches.
 
 ### Perception · 空间感知
 
 - **Reference objects / 参照物与尺度**　[Q-Spatial](https://arxiv.org/abs/2409.09788) · [SpatialReasoner](https://arxiv.org/abs/2504.20024)
-- **3D features / 三维特征**　[LLaVA-3D](https://arxiv.org/abs/2409.18125) · [G²VLM](https://arxiv.org/abs/2511.21688)
+- **3D features / 三维特征**　[Spatial-MLLM](https://arxiv.org/abs/2505.23747) · [G²VLM](https://arxiv.org/abs/2511.21688)
 - **Spatial grounding / 空间指代与定位**　[RoboSpatial](https://arxiv.org/abs/2411.16537) · [RoboRefer](https://arxiv.org/abs/2506.04308)
 
 ### Representation · 空间表征
 
-- **View alignment / 视角对齐**　[Spatial-MLLM](https://arxiv.org/abs/2505.23747) · [VLM-3R](https://arxiv.org/abs/2505.20279)
+- **View alignment / 视角对齐**　[3DRS](https://arxiv.org/abs/2506.01946) · [VLM-3R](https://arxiv.org/abs/2505.20279)
 - **Cognitive maps / 认知地图**　[MindCube](https://arxiv.org/abs/2506.21458) · [LASAR](https://arxiv.org/abs/2605.16899)
 - **Persistent memory / 长期记忆**　[VLM²](https://arxiv.org/abs/2511.20644) · [Spatial-TTT](https://arxiv.org/abs/2603.12255)
 
@@ -32,11 +30,9 @@ Each branch illustrates a mechanism. A paper can contribute to several branches.
 - **Streaming geometry / 流式几何**　[Stream3D-VLM](https://arxiv.org/abs/2606.06891) · [Uspace](https://arxiv.org/abs/2612.41456)
 - **Token compression / 视觉标记压缩**　[SMVP](https://arxiv.org/abs/2612.06846) · [PlanePruner](https://arxiv.org/abs/2612.40503)
 
-## Timeline
+## Timeline · [中文](../assets/timeline.zh-CN.svg)
 
 ![Timeline of papers](../assets/timeline.svg)
-
-The dates follow first indexed versions. The three tracks are illustrative and do not imply that one work caused another.
 
 | Period | Evaluation | Methods | Diagnostics |
 |---|---|---|---|

@@ -1,16 +1,77 @@
-"""Offline checks for Markdown links, paper coverage and generated artifacts."""
+"""Check catalogue integrity, links and generated views."""
 
+from collections import Counter
+from datetime import date
+from html import unescape
 from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 
 
-def validate(root: Path, rows: list[dict], groups: dict) -> None:
-    def require(test, message):
-        if not test:
-            raise ValueError(message)
+def require(test, message):
+    if not test:
+        raise ValueError(message)
 
+
+def inputs(rows, related, guides, start, end, topics, roles):
+    combined = rows + related
+    for field in ["id", "paper", "title"]:
+        seen = set()
+        for r in combined:
+            key = r[field].strip().casefold()
+            require(key and key not in seen, f"Duplicate or empty {field} {key}")
+            seen.add(key)
+    for group in (rows, related):
+        require(
+            group == sorted(group, key=lambda p: p["date"], reverse=True),
+            "Out of order",
+        )
+    for p in combined:
+        d = p["date"]
+        date.fromisoformat(d + "-01" if len(d) == 7 else d)
+        require(start <= d <= end and p["authors"], p["id"])
+        if p["code"]:
+            require(
+                re.fullmatch(r"https://github.com/[\w.-]+/[\w.-]+", p["code"]),
+                p["code"],
+            )
+        for u in [p["paper"], p["code"], p["venue_url"], *p["resources"].split(" | ")]:
+            if u:
+                require(
+                    u.startswith("https://")
+                    and urlsplit(u).netloc
+                    and not re.search(r"[\s<>]", u),
+                    u,
+                )
+    for p in rows:
+        require(
+            p["role"] in roles
+            and p["topic"] in topics
+            and (
+                not p["benchmark_topic"]
+                or (p["benchmark_topic"] in topics and "Benchmark" in p["role"])
+            )
+            and p["summary_zh"],
+            p["id"],
+        )
+    by_id = {p["id"]: p for p in rows}
+    seen = set()
+    for g in guides:
+        key = g["id"], g["kind"]
+        require(
+            key not in seen and g["kind"].capitalize() in by_id[g["id"]]["role"], key
+        )
+        require(
+            g["name"]
+            and g["description"]
+            and (g["kind"] == "method" or (g["scale"] and g["source"])),
+            key,
+        )
+        seen.add(key)
+
+
+def outputs(root: Path, rows: list[dict], groups: dict) -> None:
     pages = {
         p.resolve(): p.read_text(encoding="utf8")
         for folder in (root, root / "docs")
@@ -19,10 +80,15 @@ def validate(root: Path, rows: list[dict], groups: dict) -> None:
     targets = {}
     for path, body in pages.items():
         anchors = re.findall(r'<a id="([-\w]+)"', body)
-        require(len(set(anchors)) == len(anchors), f"Duplicate explicit anchor in {path.name}")
+        require(
+            len(set(anchors)) == len(anchors),
+            f"Duplicate explicit anchor in {path.name}",
+        )
         # All generated links use explicit slugs or plain, unformatted headings.
         titles = re.findall(r"^#+ (.+)$", body, re.M)
-        targets[path] = set(anchors) | {re.sub(r"[^\w -]", "", t.lower()).replace(" ", "-") for t in titles}
+        targets[path] = set(anchors) | {
+            re.sub(r"[^\w -]", "", t.lower()).replace(" ", "-") for t in titles
+        }
     for path, body in pages.items():
         for href in re.findall(r"\]\(([^)\n]*)\)", body):
             url = urlsplit(href)
@@ -30,7 +96,10 @@ def validate(root: Path, rows: list[dict], groups: dict) -> None:
                 continue
             dest = (path.parent / unquote(url.path)).resolve() if url.path else path
             require(
-                not url.scheme and not url.netloc and dest.is_relative_to(root) and dest.is_file(),
+                not url.scheme
+                and not url.netloc
+                and dest.is_relative_to(root)
+                and dest.is_file(),
                 f"Bad link in {path.name} to {href}",
             )
             if url.fragment:
@@ -38,18 +107,29 @@ def validate(root: Path, rows: list[dict], groups: dict) -> None:
                     unquote(url.fragment) in targets.get(dest, set()),
                     f"Bad anchor in {path.name} to {href}",
                 )
-    papers = {r["paper"] for r in rows}
+
+    def paper_links(text, pattern):
+        return [unquote(unescape(u)) for u in re.findall(pattern, text, re.M)]
+
     for name in ["README.md", "README.zh-CN.md"]:
-        body = pages[root / name].split('<a id="topics"></a>')[1].split('<a id="contribute"></a>')[0]
-        topic_lines = [s for s in body.splitlines() if s.startswith("- `")]
-        require(len(topic_lines) == len(rows), f"Topic count mismatch in {name}")
-        covered = {re.search(r"\]\((https://[^)]+)\)", s).group(1) for s in topic_lines}
-        require(covered == papers, f"Incomplete {name} topical catalogue")
+        body = pages[root / name]
+        links = paper_links(body, r"^\| \[.*?\]\((https://[^)]+)\)")
+        expected = Counter(
+            r["paper"] for label in ("benchmarks", "methods") for r in groups[label][1]
+        )
+        require(Counter(links) == expected, f"Incorrect coverage in {name}")
     for name, (_, subset) in groups.items():
-        body = pages[root / "docs" / f"{name}.md"]
-        links = set(re.findall(r"\]\((https://[^)]+)\)", body))
-        require(not {r["paper"] for r in subset} - links, f"Incomplete {name} list")
-    keys = re.findall(r"^@\w+\{([^,]+),", (root / "data/papers.bib").read_text(encoding="utf8"), re.M)
+        if name in ("benchmarks", "methods"):
+            continue
+        text = pages[root / "docs" / (name + ".md")]
+        links = paper_links(text, r"^(?:\| |-) *\[.*?\]\((https://[^)]+)\)")
+        require(
+            links == [unquote(r["paper"]) for r in subset],
+            f"Check ordering or membership in {name}",
+        )
+    keys = re.findall(
+        r"^@\w+\{([^,]+),", (root / "data/papers.bib").read_text(encoding="utf8"), re.M
+    )
     require(len(set(keys)) == len(keys) == len(rows), "Invalid bibliography keys")
     for svg in (root / "assets").glob("*.svg"):
         ET.parse(svg)

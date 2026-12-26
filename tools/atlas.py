@@ -13,7 +13,11 @@ TREE = [
                 "参照物与尺度",
                 [("Q-Spatial", "2409.09788"), ("SpatialReasoner", "2504.20024")],
             ),
-            ("3D features", "三维特征", [("LLaVA-3D", "2409.18125"), ("G²VLM", "2511.21688")]),
+            (
+                "3D features",
+                "三维特征",
+                [("Spatial-MLLM", "2505.23747"), ("G²VLM", "2511.21688")],
+            ),
             (
                 "Spatial grounding",
                 "空间指代与定位",
@@ -25,31 +29,63 @@ TREE = [
         "Representation",
         "空间表征",
         [
-            ("View alignment", "视角对齐", [("Spatial-MLLM", "2505.23747"), ("VLM-3R", "2505.20279")]),
-            ("Cognitive maps", "认知地图", [("MindCube", "2506.21458"), ("LASAR", "2605.16899")]),
-            ("Persistent memory", "长期记忆", [("VLM²", "2511.20644"), ("Spatial-TTT", "2603.12255")]),
+            (
+                "View alignment",
+                "视角对齐",
+                [("3DRS", "2506.01946"), ("VLM-3R", "2505.20279")],
+            ),
+            (
+                "Cognitive maps",
+                "认知地图",
+                [("MindCube", "2506.21458"), ("LASAR", "2605.16899")],
+            ),
+            (
+                "Persistent memory",
+                "长期记忆",
+                [("VLM²", "2511.20644"), ("Spatial-TTT", "2603.12255")],
+            ),
         ],
     ),
     (
         "Learning",
         "学习与监督",
         [
-            ("Spatial supervision", "空间监督", [("SAT", "2412.07755"), ("SPAR", "2503.22976")]),
+            (
+                "Spatial supervision",
+                "空间监督",
+                [("SAT", "2412.07755"), ("SPAR", "2503.22976")],
+            ),
             (
                 "Verifiable rewards",
                 "可验证奖励",
                 [("SpaceR", "2504.01805"), ("Spatial-SSRL", "2510.27606")],
             ),
-            ("Distillation", "知识蒸馏", [("MVRD", "2608.10864"), ("Spatial-OPSD", "2609.37055")]),
+            (
+                "Distillation",
+                "知识蒸馏",
+                [("MVRD", "2608.10864"), ("Spatial-OPSD", "2609.37055")],
+            ),
         ],
     ),
     (
         "Inference",
         "推理与执行",
         [
-            ("Active exploration", "主动探索", [("Think3D", "2601.13029"), ("S-Agent 2.0", "2610.28354")]),
-            ("Streaming geometry", "流式几何", [("Stream3D-VLM", "2606.06891"), ("Uspace", "2612.41456")]),
-            ("Token compression", "视觉标记压缩", [("SMVP", "2612.06846"), ("PlanePruner", "2612.40503")]),
+            (
+                "Active exploration",
+                "主动探索",
+                [("Think3D", "2601.13029"), ("S-Agent 2.0", "2610.28354")],
+            ),
+            (
+                "Streaming geometry",
+                "流式几何",
+                [("Stream3D-VLM", "2606.06891"), ("Uspace", "2612.41456")],
+            ),
+            (
+                "Token compression",
+                "视觉标记压缩",
+                [("SMVP", "2612.06846"), ("PlanePruner", "2612.40503")],
+            ),
         ],
     ),
 ]
@@ -129,7 +165,11 @@ class Figure:
 
 def tree(lang):
     img = Figure(("Spatial reasoning methods", "空间推理方法")[lang], 562)
-    labels = [("METHOD FAMILY", "方法类别"), ("MECHANISM", "核心机制"), ("SELECTED PAPERS", "代表工作")]
+    labels = [
+        ("METHOD FAMILY", "方法类别"),
+        ("MECHANISM", "核心机制"),
+        ("SELECTED PAPERS", "代表工作"),
+    ]
     for x, label in zip((62, 320, 600), labels):
         img.text(x, 34, label[lang], 16, "#52677a", 700)
     img.line("M26 51 H1013")
@@ -164,7 +204,12 @@ def timeline(lang, by_id):
         img.text(
             30,
             y - 3,
-            str(year) + (" H" + str(half) if not lang else (" 下半年" if half == 2 else " 上半年")),
+            str(year)
+            + (
+                " H" + str(half)
+                if not lang
+                else (" 下半年" if half == 2 else " 上半年")
+            ),
             18,
             INK,
             700,
@@ -200,22 +245,21 @@ def render(rows, write):
     text = [
         "# Spatial reasoning atlas",
         "[Home](../README.md) · [中文](../README.zh-CN.md) · [Full chronology](all.md)",
-        "## Paper tree",
+        "## Paper tree · [中文](../assets/paper-tree.zh-CN.svg)",
         "![Branches of spatial reasoning research](../assets/paper-tree.svg)",
-        "Each branch illustrates a mechanism. A paper can contribute to several branches.",
     ]
     for name, zh, branches in TREE:
         text.append("### " + name + " · " + zh)
         text.append(
             "\n".join(
-                "- **" + en + " / " + cn + "**　" + " · ".join(map(item, refs)) for en, cn, refs in branches
+                "- **" + en + " / " + cn + "**　" + " · ".join(map(item, refs))
+                for en, cn, refs in branches
             )
         )
     text.extend(
         [
-            "## Timeline",
+            "## Timeline · [中文](../assets/timeline.zh-CN.svg)",
             "![Timeline of papers](../assets/timeline.svg)",
-            "The dates follow first indexed versions. The three tracks are illustrative and do not imply that one work caused another.",
             "| Period | Evaluation | Methods | Diagnostics |\n|---|---|---|---|\n"
             + "\n".join(
                 "| "

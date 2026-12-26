@@ -1,94 +1,140 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<title>Spatial Reasoning · Paper Explorer</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>空间推理文献库 · Awesome VLM Spatial Reasoning</title>
 <style>
-:root{font:16px/1.5 system-ui,sans-serif;color:#152e36;background:#f7f7f2;--teal:#00655e;--line:#d0ddd9;--muted:#526975}
-*{box-sizing:border-box}body{max-width:1190px;margin:auto;padding:40px clamp(16px,5vw,68px)}header{display:flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:2px solid #16313b;padding-bottom:24px}
-h1{font:600 clamp(29px,4vw,47px)/1.06 Georgia,serif;letter-spacing:-1px;margin:13px 0}p{margin:6px 0}header p,.info,.author{color:var(--muted)}
-.eyebrow,time,.num{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.04em;color:var(--teal)}.eyebrow{text-transform:uppercase;letter-spacing:.12em}
-svg{height:100px;flex-shrink:0}form{display:grid;grid-template-columns:1.5fr 1.5fr 1fr 1fr;gap:12px;padding:24px 0 12px}input,select,button{font:inherit;padding:10px;border:1px solid #9cacaf;border-radius:6px;background:white;color:inherit;min-width:0;width:100%}
-button{cursor:pointer;color:#fff;background:var(--teal);border-color:var(--teal);padding:9px 15px}button:disabled{color:#81979b;background:#e7eee9;border-color:#dde7e0;cursor:default}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #db933b}input{grid-column:1/-1;padding:14px}a{color:var(--teal);text-underline-offset:3px}
-nav,.summary{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav button{width:auto}nav{padding:20px 0}#count{font-weight:650}.summary{padding:9px 0 16px;font-size:14px}
-article{border-top:1px solid var(--line);padding:19px 0;display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px}
-h2{font-size:19px;line-height:1.3;margin:0 0 4px}h2 a{color:inherit;text-decoration:none}h2 a:hover{text-decoration:underline;color:var(--teal)}
-.side{font-size:13px;color:#385862}time{display:block;margin-bottom:6px}.scope{margin-top:5px;color:var(--muted)}.tag{display:inline-block;padding:2px 8px;background:#e3eeea;border-radius:5px;color:#285854;font-size:12px;margin:3px 5px 3px 0}
-.author,footer,.refs,.note{font-size:14px;overflow-wrap:anywhere}.refs{display:flex;gap:12px;flex-wrap:wrap}.author{margin:6px 0}.note{padding:4px 0}.refs a{font-weight:550}footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted)}#none{min-height:220px;padding-top:50px}
-@media(max-width:740px){body{padding-top:21px}svg{display:none}form{grid-template-columns:1fr 1fr;gap:7px}article{display:block}.side{display:flex;gap:12px;flex-wrap:wrap}.scope{margin:0}h2{font-size:18px}.info{font-size:13px} .side time{display:inline}}
+:root{--navy:#102d3d;--teal:#056354;--muted:#52676c;--stroke:#cfdbd7;--paper:#f7f8f4;--white:#fff;--tint:#e6f2ee}
+*{box-sizing:border-box}body{margin:0;background:var(--white);color:var(--navy);font:16px/1.6 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+main,header>div{width:min(1000px,92%);margin:auto}
+header>div{padding:24px 0 18px;border-bottom:2px solid var(--navy);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}.period{font-size:14px;color:var(--muted)}
+.date,footer{font:13px/1.6 ui-monospace,monospace;letter-spacing:.035em}
+h1{font-size:clamp(26px,4vw,34px);margin:0;letter-spacing:-.035em;line-height:1.3}
+.filters{padding:25px 0 17px;border-bottom:1px solid var(--stroke)}
+.inputs{display:grid;grid-template-columns:minmax(220px,1fr) auto auto;gap:12px}
+input,select,button{font:inherit;color:inherit;border:1px solid var(--stroke);border-radius:7px;background:white;padding:11px 13px;min-width:0}
+button,select,input[type=checkbox],label{cursor:pointer}
+button:hover,select:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid #409d8c;outline-offset:2px}
+.tabs,.controls,.rowInfo,.pager{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tabs{margin:16px 0 0}
+.tabs button,.pager button{font-size:14px;padding:6px 13px}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+label{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:14px}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--teal)}
+.controls{margin:14px 0;justify-content:space-between}
+.controls button{border:0;padding:4px 0 4px 15px;color:var(--teal);background:none;font-size:14px}
+#counter{font-size:15px;font-weight:600}
+article{display:grid;grid-template-columns:90px minmax(0,1fr);gap:13px;background:var(--white);padding:19px 0;border-bottom:1px solid #dce5e0}
+.date{font-size:14px;font-weight:650}.source{font-size:12px;color:var(--muted);margin-top:2px}
+h2{font-size:19px;line-height:1.4;margin:0 0 5px;letter-spacing:-.012em}h2 a{color:var(--navy)}
+p{margin:7px 0 10px}article p{font-size:15px;line-height:1.65}
+article a,article p,details{min-width:0;overflow-wrap:anywhere}
+.rowInfo{gap:14px;font-size:14px;font-weight:550}
+details{color:var(--muted);font-size:13px}summary{cursor:pointer;width:fit-content;max-width:100%}
+.pager{justify-content:center;padding:15px 0 30px;gap:18px}
+button:disabled{opacity:.45;cursor:default}
+footer{padding:18px 0 35px;color:var(--muted);border-top:1px solid var(--stroke)}
+@media(max-width:760px){header>div{padding:22px 0}.inputs{grid-template-columns:minmax(0,1fr) auto}.inputs input{grid-column:1/-1}
+article{display:block;padding:14px 0}.date,.source{display:inline-block;margin:0 10px 10px 0}.tabs button{padding:5px 8px}h2{font-size:17px}
+label{margin-left:0}.inputs select{font-size:14px;padding:9px}.filters{padding:17px 0}}
 </style>
-<header><div><div class="eyebrow">Vision &amp; language · Research index</div><h1>Spatial Reasoning</h1>
-<p>26 Jun 2024 – 26 Dec 2026 &nbsp; / &nbsp; Newest first</p></div>
-<svg viewBox="0 0 135 108" aria-hidden="true" fill="none" stroke="#00655e" stroke-width="1.6"><path d="M13 34 63 7 115 34 65 61Z M13 34V74L65 101V61 M115 34V74L65 101"/><path stroke-dasharray="3 4" d="M13 74 63 47 115 74 M63 7V47"/><path fill="#f6c676" d="M38 47 63 33 89 47 64 61Z"/><circle fill="#00655e" cx="115" cy="34" r="4"/></svg></header>
-<form id="filters" aria-label="Paper filters">
-<input id="q" type="search" placeholder="Search titles, authors, benchmarks, arXiv IDs…" aria-label="Search papers">
-<select id="family" aria-label="Research area"><option value="">All research areas</option></select>
-<select id="venue" aria-label="Venue"><option value="">All venues</option></select>
-<select id="access" aria-label="Resources"><option value="">Any resource</option><option value="code">With code</option><option value="data">With data</option><option value="size">With scale</option></select>
-<select id="role" aria-label="Role"><option value="">All roles</option><option>Benchmark</option><option>Method</option><option>Analysis</option><option>Survey</option><option>Benchmark + Method</option></select>
-<select id="topic" aria-label="Topic"><option value="">All topics</option></select>
-<select id="scope" aria-label="Scope"><option value="">All scopes</option><option value="core">Core</option><option value="related">Related</option></select>
-<select id="year" aria-label="Year"><option value="">All years</option><option>2026</option><option>2025</option><option>2024</option></select>
-<button type="reset">Clear filters</button></form>
-<div class="summary"><div role="status" id="count"></div><div class="info">† Author-reported venue · Role counts overlap.</div></div>
-<main id="results"></main>
-<nav aria-label="Pages"><button id="prev">← Previous</button><span class="num" id="page"></span><button id="next">Next →</button></nav>
-<footer>Core papers study spatial judgments directly. Related work includes adjacent tasks and components. Labels are approximate. Dates use arXiv v1 or an earlier matched conference month. Code indicates a visible implementation or script. The latest included v1 is 24 Dec 2026. External resources require internet access.</footer>
+</head>
+<body>
+<header><div>
+<h1>VLM 空间推理</h1><span class="period">@@START@@ — @@END@@</span>
+</div></header>
+<main>
+<section class="filters" aria-label="筛选条件">
+<div class="inputs">
+<input id="query" type="search" placeholder="搜索题名、作者、会议或任务" aria-label="搜索" autocomplete="off">
+<select id="topic" aria-label="主题"><option value="main">空间推理</option><option value="related">相邻研究</option></select>
+<select id="year" aria-label="年份"><option value="">所有年份</option></select></div>
+<div class="tabs" id="tabs"><label><input type="checkbox" id="resources">有配套资源</label></div>
+</section>
+<div class="controls"><span id="counter" role="status"></span><button id="reset">清除筛选</button></div>
+<section id="results" aria-label="结果"></section>
+<nav class="pager" aria-label="翻页"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></nav>
+<footer><a href="docs/all.md">中文导读</a> · <a href="data/papers.bib">BibTeX</a> · <a href="data/papers.csv">CSV</a> · <a href="data/related.csv">相邻研究 CSV</a></footer>
+</main>
+<script id="dataset" type="application/json">@@PAYLOAD@@</script>
 <script>
 'use strict';
-const rows=/* RECORDS */;
-const el=id=>document.getElementById(id), chunk=30;
-const normalize=s=>s.toLowerCase().normalize('NFKD').replace(/[^\p{Letter}\p{Number}]+/gu,'');
-const terms=rows.map(r=>normalize(Object.values(r).join(' ')));
-for(const key of ['topic','venue','family']){
- const values=rows.flatMap(r=>key==='topic'?r.topics.split(' | '):[r[key]]);
- for(const tag of Array.from(new Set(values.filter(Boolean))).sort()) el(key).add(new Option(tag,tag));
-}
-function add(node,name,value,cls=''){
- const item=document.createElement(name);item.textContent=value;item.className=cls;node.append(item);return item;
-}
-function link(node,name,u){
- if(!u||!u.startsWith('https://'))return;
- const a=add(node,'a',name);a.href=u;a.target='_blank';a.rel='noopener noreferrer';
-}
-let current=0, selection=[];
-function search(){
- current=0;const qs=el('q').value.trim().split(/\s+/).map(normalize);
- const f=Object.fromEntries([...el('filters').querySelectorAll('select')].map(s=>[s.id,s.value]));
- selection=rows.filter((r,i)=>r.role.includes(f.role)&&(!f.topic||r.topics.split(' | ').includes(f.topic))&&
-   (!f.scope||r.scope===f.scope)&&r.date.startsWith(f.year)&&(!f.venue||f.venue===r.venue)&&
-   (!f.family||f.family===r.family)&&(!f.access||(f.access==='code'&&r.repo_kind==='code')||
-   (f.access==='data'&&r.links.some(([name])=>name.startsWith('Data')))||(f.access==='size'&&r.size))&&
-   qs.every(q=>terms[i].includes(q)));
- render();
+const $=id=>document.getElementById(id);
+const {topics,papers}=JSON.parse($('dataset').textContent);
+const roles={B:'基准',M:'方法',D:'分析',S:'综述'};
+const clean=s=>s.normalize('NFKC').toLowerCase().replace(/[-–—_.]/g,'');
+const corpus=papers.map(p=>clean([p.date,p.title,p.venue,...p.authors,p.name,topics[p.topic],topics[p.benchmarkTopic],p.summary,p.paper,p.other_version,...p.resources].join(' ')));
+let role='',page=0;
+const size=24;
+const create=(tag,t,c)=>{const e=document.createElement(tag);if(t)e.textContent=t;if(c)e.className=c;return e};
+function anchor(url,t){const a=create('a',t);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+function card(p,i,visible){
+ const article=create('article'),left=create('div'),body=create('div');
+ if(!i||p.date.slice(0,7)!==visible[i-1].date.slice(0,7))left.append(create('div',p.date.slice(0,7),'date'));
+ const title=create('h2');title.append(anchor(p.paper,p.title));
+ body.append(title);if(p.summary)body.append(create('p',p.summary));
+
+ const row=create('div',null,'rowInfo');
+ for(const url of p.resources){
+  let name=new URL(url).hostname.replace(/^www\./,'');
+  if(name==='github.com')name=url===p.code?'GitHub':'仓库';
+  if(name==='arxiv.org')name='另一版本';
+  if(name.endsWith('.github.io'))name='项目';
+  if(name==='gitee.com')name='Gitee';
+  if(name==='huggingface.co')name=url.includes('/datasets/')?'数据集':'模型';
+  row.append(anchor(url,name))
+ }
+ const details=create('details');details.append(create('summary','作者与出处'),create('div',p.authors.join(', ')));
+ details.append(p.date+' · ',anchor(p.other_version||p.paper,p.venue||'arXiv'));
+ row.append(details);body.append(row);article.append(left,body);return article
 }
 function render(){
- const main=el('results');main.replaceChildren();const n=selection.length,lo=chunk*current,hi=Math.min(lo+chunk,n);
- el('count').textContent=n?(lo+1)+'–'+hi+' of '+n.toLocaleString('en-US')+' papers':'No matches';
- el('page').textContent=n?'Page '+(current+1)+' / '+Math.ceil(n/chunk):'';
- el('prev').disabled=current===0;el('next').disabled=hi>=n;
- if(!n)add(main,'div','Try fewer terms or clear the filters.').id='none';
- for(const r of selection.slice(lo,hi)){
-  const article=add(main,'article',''),aside=add(article,'div','','side'),content=add(article,'div','');
-  add(aside,'time',r.date);add(aside,'div',r.role);add(aside,'div',r.scope,'scope');add(aside,'div',r.family,'scope');
-  link(add(content,'h2',''),r.title,r.paper);
-  const authors=r.authors.split(' | '), author=add(content,'p',authors.slice(0,5).join(', ')+(authors.length>5?' et al.':''),'author');
-  author.title=authors.join(', ');
-  for(const name of r.topics.split(' | '))add(content,'span',name,'tag');
-  if(r.benchmark)add(content,'p',r.benchmark+' · '+r.inputs+' — '+r.evaluation,'note');
-  if(r.method)add(content,'p',r.method+' · '+r.mechanism+' — '+r.approach,'note');
-  if(r.keywords)add(content,'p',r.keywords,'author');
-  const refs=add(content,'div','','refs');
-  link(refs,r.arxiv_v1?'arXiv '+r.id:'Paper',r.paper);
-  if(r.venue)link(refs,r.venue+(r.reported?'†':''),r.venue_url);
-  if(r.size)link(refs,r.size,r.size_source);
-  for(const [label,url] of r.links)link(refs,label,url);
+ const words=clean($('query').value).trim().split(/\s+/);
+ const selection=$('topic').value;
+ function matches(p){
+  if(selection==='main')return p.topic!=='related';
+  return !selection||p.topic===selection||p.benchmarkTopic===selection
  }
+ function hasRole(p,code){
+  if(!p.roles.includes(code))return false;
+  if(!p.benchmarkTopic||selection==='main')return true;
+  return (code==='B'?p.benchmarkTopic:p.topic)===selection
+ }
+ const base=papers.filter((p,i)=>(!$('resources').checked||p.resources.length)&&matches(p)&&p.date.startsWith($('year').value)&&words.every(w=>corpus[i].includes(w)));
+ for(const btn of $('tabs').querySelectorAll('button')){
+  const code=btn.dataset.key;
+  btn.hidden=!!code&&code!==role&&!base.some(p=>hasRole(p,code));
+  btn.textContent=(roles[code]||'全部')+' '+(code?base.filter(p=>hasRole(p,code)).length:base.length);
+  btn.setAttribute('aria-pressed',String(code===role))
+ }
+ const out=base.filter(p=>!role||hasRole(p,role));
+ const pages=Math.ceil(out.length/size);
+ const from=page*size,to=Math.min(from+size,out.length);
+ $('results').replaceChildren(...out.slice(from,to).map(card));
+ $('counter').textContent=out.length?(from+1)+'–'+to+' / '+out.length:'没有匹配的论文';
+ $('page').textContent=(pages?page+1:0)+' / '+pages;
+ $('prev').disabled=page===0;$('next').disabled=page+1>=pages
 }
-el('filters').oninput=search;el('filters').onsubmit=e=>e.preventDefault();el('filters').onreset=()=>setTimeout(search);
-for(const [id,step] of [['prev',-1],['next',1]])el(id).onclick=()=>{current+=step;render();el('filters').scrollIntoView()};
-search();
+function refresh(){page=0;render()}
+const subtopics=create('optgroup');subtopics.label='空间推理主题';
+for(const [id,title] of Object.entries(topics))subtopics.append(new Option(title,id));
+$('topic').add(subtopics);
+$('topic').addEventListener('input',()=>{
+ role=''
+});
+for(const y of new Set(papers.map(p=>p.date.slice(0,4))))$('year').add(new Option(y,y));
+for(const code of ['',...Object.keys(roles).filter(r=>papers.some(p=>p.roles.includes(r)))]){
+ const button=create('button');button.dataset.key=code;button.onclick=()=>{role=code;refresh()};
+ $('tabs').insertBefore(button,$('tabs').querySelector('label'))
+}
+for(const key of ['topic','year','resources','query'])$(key).oninput=refresh;
+$('reset').onclick=()=>{role='';$('query').value='';$('topic').value='main';$('year').value='';$('resources').checked=false;refresh()};
+function turn(delta){page+=delta;render();$('counter').scrollIntoView({block:'start'})}
+$('next').onclick=()=>turn(1);$('prev').onclick=()=>turn(-1);render();
 </script>
+</body>
 </html>
