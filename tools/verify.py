@@ -98,7 +98,9 @@ def outputs(root: Path, rows: list[dict], groups: dict) -> None:
             re.sub(r"[^\w -]", "", t.lower()).replace(" ", "-") for t in titles
         }
     for path, body in pages.items():
-        for href in re.findall(r"\]\(([^)\n]*)\)", body):
+        urls = re.findall(r"\]\(([^)\n]*)\)", body)
+        urls.extend(re.findall(r'<(?:a|img)\b[^>]*? (?:href|src)="([^"]*)"', body))
+        for href in urls:
             url = urlsplit(href)
             if url.scheme == "https" and url.netloc:
                 continue
@@ -125,8 +127,16 @@ def outputs(root: Path, rows: list[dict], groups: dict) -> None:
         sections = re.split(
             r'<a id="((?:benchmarks|methods)-20\d{2}-[a-z]+)"></a>', body
         )
+        index = body.partition("<details>")[2].partition("</details>")[0]
+        indexed = re.findall(r"\]\(#([-\w]+)\)", index)
+        require(
+            Counter(indexed) == Counter(sections[1::2]), f"Check area index in {name}"
+        )
         for anchor, section in zip(sections[1::2], sections[2::2]):
             kind, year, _ = anchor.split("-", 2)
+            require(
+                f'<a href="#{kind}-{year}">' in section, f"Check badge for {anchor}"
+            )
             for line in section.splitlines():
                 if not line.startswith("| "):
                     continue

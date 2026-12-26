@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="92" height="22" viewBox="0 0 92 22">
+  <rect width="92" height="22" rx="5" fill="#087b72"/>
+  <path d="M41 5v12" stroke="white" stroke-opacity=".45"/>
+  <g font-family="Arial,'Noto Sans CJK SC',sans-serif" font-weight="600" font-size="12" fill="white">
+    <text x="7" y="15">2025</text>
+    <text x="48" y="15">基准</text>
+  </g>
+  <path transform="translate(81 11)" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none" d="M0 4V-4 M-3 -1L0 -4 3 -1"/>
+</svg>

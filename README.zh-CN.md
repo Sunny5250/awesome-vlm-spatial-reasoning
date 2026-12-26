@@ -1,22 +1,47 @@
 # Awesome VLM Spatial Reasoning [![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome)
 
-[English](README.md) · **简体中文**
+<a id="index"></a>
 
-**[2026](#2026)**　[评测基准](#benchmarks-2026) · [推理方法](#methods-2026)<br>
-**[2025](#2025)**　[评测基准](#benchmarks-2025) · [推理方法](#methods-2025)<br>
-**[2024](#2024)**　[评测基准](#benchmarks-2024) · [推理方法](#methods-2024)
+[English](README.md) · **简体中文** · [中文导读](docs/all.md)
+
+**[2026](#2026)**　[基准](#benchmarks-2026)　·　[方法](#methods-2026)<br>
+**[2025](#2025)**　[基准](#benchmarks-2025)　·　[方法](#methods-2025)<br>
+**[2024](#2024)**　[基准](#benchmarks-2024)　·　[方法](#methods-2024)
+
+<details>
+<summary><strong>按研究方向浏览</strong></summary>
+
+| 研究方向 | 基准 | 方法 |
+|---|---|---|
+| `01` 综合空间推理 | [2026](#benchmarks-2026-ability) · [2025](#benchmarks-2025-ability) | — |
+| `02` 空间关系与指代定位 | [2026](#benchmarks-2026-grounding) · [2025](#benchmarks-2025-grounding) · [2024](#benchmarks-2024-grounding) | [2026](#methods-2026-grounding) · [2025](#methods-2025-grounding) · [2024](#methods-2024-grounding) |
+| `03` 尺度估计与三维几何 | [2026](#benchmarks-2026-geometry) · [2025](#benchmarks-2025-geometry) · [2024](#benchmarks-2024-geometry) | [2026](#methods-2026-geometry) · [2025](#methods-2025-geometry) · [2024](#methods-2024-geometry) |
+| `04` 视角转换与多视图推理 | [2026](#benchmarks-2026-views) · [2025](#benchmarks-2025-views) · [2024](#benchmarks-2024-views) | [2026](#methods-2026-views) · [2025](#methods-2025-views) · [2024](#methods-2024-views) |
+| `05` 认知地图与场景布局 | [2026](#benchmarks-2026-maps) · [2025](#benchmarks-2025-maps) | [2026](#methods-2026-maps) · [2025](#methods-2025-maps) |
+| `06` 空间记忆与流式视频 | [2026](#benchmarks-2026-memory) · [2025](#benchmarks-2025-memory) | [2026](#methods-2026-memory) · [2025](#methods-2025-memory) |
+| `07` 运动与时空推理 | [2026](#benchmarks-2026-video) · [2025](#benchmarks-2025-video) | [2026](#methods-2026-video) · [2025](#methods-2025-video) |
+| `08` 导航与驾驶 | [2026](#benchmarks-2026-navigation) · [2025](#benchmarks-2025-navigation) · [2024](#benchmarks-2024-navigation) | [2026](#methods-2026-navigation) · [2025](#methods-2025-navigation) · [2024](#methods-2024-navigation) |
+| `09` 物体操作与物理交互 | [2026](#benchmarks-2026-robotics) · [2025](#benchmarks-2025-robotics) | [2026](#methods-2026-robotics) · [2025](#methods-2025-robotics) · [2024](#methods-2024-robotics) |
+| `10` 图形、谜题与心理旋转 | [2026](#benchmarks-2026-diagrams) · [2025](#benchmarks-2025-diagrams) · [2024](#benchmarks-2024-diagrams) | [2026](#methods-2026-diagrams) · [2025](#methods-2025-diagrams) · [2024](#methods-2024-diagrams) |
+| `11` 地图与地理空间推理 | [2026](#benchmarks-2026-cartography) · [2025](#benchmarks-2025-cartography) · [2024](#benchmarks-2024-cartography) | [2026](#methods-2026-cartography) · [2025](#methods-2025-cartography) · [2024](#methods-2024-cartography) |
+| `12` 偏差与鲁棒性 | [2026](#benchmarks-2026-diagnostics) · [2025](#benchmarks-2025-diagnostics) | — |
+| `13` 提示、程序与工具调用 | — | [2026](#methods-2026-tools) · [2025](#methods-2025-tools) · [2024](#methods-2024-tools) |
+| `14` 训练数据与监督学习 | — | [2026](#methods-2026-learning) · [2025](#methods-2025-learning) · [2024](#methods-2024-learning) |
+| `15` 强化学习与偏好优化 | — | [2026](#methods-2026-reward) · [2025](#methods-2025-reward) |
+| `16` 知识蒸馏 | — | [2026](#methods-2026-distillation) · [2025](#methods-2025-distillation) |
+| `17` 选帧与视觉标记压缩 | — | [2026](#methods-2026-compression) |
+
+</details>
 
 ## 2026
 
 <a id="benchmarks-2026"></a>
 
-### 评测基准
-
-[综合](#benchmarks-2026-ability) · [关系](#benchmarks-2026-grounding) · [三维几何](#benchmarks-2026-geometry) · [多视图](#benchmarks-2026-views) · [场景布局](#benchmarks-2026-maps) · [空间记忆](#benchmarks-2026-memory) · [运动](#benchmarks-2026-video) · [导航](#benchmarks-2026-navigation) · [操作](#benchmarks-2026-robotics) · [图形](#benchmarks-2026-diagrams) · [地理空间](#benchmarks-2026-cartography) · [鲁棒性](#benchmarks-2026-diagnostics)
+### <img src="assets/benchmarks.svg" width="26" height="26" align="absmiddle" alt=""> &nbsp;基准
 
 <a id="benchmarks-2026-ability"></a>
 
-#### 综合空间推理
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 基准" src="assets/benchmarks-2026-zh.svg" height="22"></a>`01` &nbsp;综合空间推理
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -37,7 +62,7 @@
 
 <a id="benchmarks-2026-grounding"></a>
 
-#### 空间关系与指代定位
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 基准" src="assets/benchmarks-2026-zh.svg" height="22"></a>`02` &nbsp;空间关系与指代定位
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -70,7 +95,7 @@
 
 <a id="benchmarks-2026-geometry"></a>
 
-#### 尺度估计与三维几何
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 基准" src="assets/benchmarks-2026-zh.svg" height="22"></a>`03` &nbsp;尺度估计与三维几何
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -106,7 +131,7 @@
 
 <a id="benchmarks-2026-views"></a>
 
-#### 视角转换与多视图推理
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 基准" src="assets/benchmarks-2026-zh.svg" height="22"></a>`04` &nbsp;视角转换与多视图推理
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -163,7 +188,7 @@
 
 <a id="benchmarks-2026-maps"></a>
 
-#### 认知地图与场景布局
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 基准" src="assets/benchmarks-2026-zh.svg" height="22"></a>`05` &nbsp;认知地图与场景布局
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -183,7 +208,7 @@
 
 <a id="benchmarks-2026-memory"></a>
 
-#### 空间记忆与流式视频
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 基准" src="assets/benchmarks-2026-zh.svg" height="22"></a>`06` &nbsp;空间记忆与流式视频
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -209,7 +234,7 @@
 
 <a id="benchmarks-2026-video"></a>
 
-#### 运动与时空推理
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 基准" src="assets/benchmarks-2026-zh.svg" height="22"></a>`07` &nbsp;运动与时空推理
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -252,7 +277,7 @@
 
 <a id="benchmarks-2026-navigation"></a>
 
-#### 导航与驾驶
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 基准" src="assets/benchmarks-2026-zh.svg" height="22"></a>`08` &nbsp;导航与驾驶
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -286,7 +311,7 @@
 
 <a id="benchmarks-2026-robotics"></a>
 
-#### 物体操作与物理交互
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 基准" src="assets/benchmarks-2026-zh.svg" height="22"></a>`09` &nbsp;物体操作与物理交互
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -313,7 +338,7 @@
 
 <a id="benchmarks-2026-diagrams"></a>
 
-#### 图形、谜题与心理旋转
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 基准" src="assets/benchmarks-2026-zh.svg" height="22"></a>`10` &nbsp;图形、谜题与心理旋转
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -348,7 +373,7 @@
 
 <a id="benchmarks-2026-cartography"></a>
 
-#### 地图与地理空间推理
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 基准" src="assets/benchmarks-2026-zh.svg" height="22"></a>`11` &nbsp;地图与地理空间推理
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -366,7 +391,7 @@
 
 <a id="benchmarks-2026-diagnostics"></a>
 
-#### 偏差与鲁棒性
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 基准" src="assets/benchmarks-2026-zh.svg" height="22"></a>`12` &nbsp;偏差与鲁棒性
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -398,15 +423,15 @@
 | ESPIRE | [ESPIRE: A Diagnostic Benchmark for Embodied Spatial Reasoning of Vision-Language Models](https://arxiv.org/abs/2603.13033) | arXiv 2026 | — |
 | FlipSet | [Egocentric Bias in Vision-Language Models](https://arxiv.org/abs/2602.15892) | CogSci 2026 | — |
 
+[↑ 返回目录](#index)
+
 <a id="methods-2026"></a>
 
-### 推理方法
-
-[关系](#methods-2026-grounding) · [三维几何](#methods-2026-geometry) · [多视图](#methods-2026-views) · [场景布局](#methods-2026-maps) · [空间记忆](#methods-2026-memory) · [运动](#methods-2026-video) · [导航](#methods-2026-navigation) · [操作](#methods-2026-robotics) · [图形](#methods-2026-diagrams) · [地理空间](#methods-2026-cartography) · [工具](#methods-2026-tools) · [监督学习](#methods-2026-learning) · [强化学习](#methods-2026-reward) · [蒸馏](#methods-2026-distillation) · [压缩](#methods-2026-compression)
+### <img src="assets/methods.svg" width="26" height="26" align="absmiddle" alt=""> &nbsp;方法
 
 <a id="methods-2026-grounding"></a>
 
-#### 空间关系与指代定位
+#### <a href="#methods-2026"><img align="right" alt="2026 方法" src="assets/methods-2026-zh.svg" height="22"></a>`02` &nbsp;空间关系与指代定位
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -449,7 +474,7 @@
 
 <a id="methods-2026-geometry"></a>
 
-#### 尺度估计与三维几何
+#### <a href="#methods-2026"><img align="right" alt="2026 方法" src="assets/methods-2026-zh.svg" height="22"></a>`03` &nbsp;尺度估计与三维几何
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -525,7 +550,7 @@
 
 <a id="methods-2026-views"></a>
 
-#### 视角转换与多视图推理
+#### <a href="#methods-2026"><img align="right" alt="2026 方法" src="assets/methods-2026-zh.svg" height="22"></a>`04` &nbsp;视角转换与多视图推理
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -607,7 +632,7 @@
 
 <a id="methods-2026-maps"></a>
 
-#### 认知地图与场景布局
+#### <a href="#methods-2026"><img align="right" alt="2026 方法" src="assets/methods-2026-zh.svg" height="22"></a>`05` &nbsp;认知地图与场景布局
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -652,7 +677,7 @@
 
 <a id="methods-2026-memory"></a>
 
-#### 空间记忆与流式视频
+#### <a href="#methods-2026"><img align="right" alt="2026 方法" src="assets/methods-2026-zh.svg" height="22"></a>`06` &nbsp;空间记忆与流式视频
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -695,7 +720,7 @@
 
 <a id="methods-2026-video"></a>
 
-#### 运动与时空推理
+#### <a href="#methods-2026"><img align="right" alt="2026 方法" src="assets/methods-2026-zh.svg" height="22"></a>`07` &nbsp;运动与时空推理
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -736,7 +761,7 @@
 
 <a id="methods-2026-navigation"></a>
 
-#### 导航与驾驶
+#### <a href="#methods-2026"><img align="right" alt="2026 方法" src="assets/methods-2026-zh.svg" height="22"></a>`08` &nbsp;导航与驾驶
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -769,7 +794,7 @@
 
 <a id="methods-2026-robotics"></a>
 
-#### 物体操作与物理交互
+#### <a href="#methods-2026"><img align="right" alt="2026 方法" src="assets/methods-2026-zh.svg" height="22"></a>`09` &nbsp;物体操作与物理交互
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -789,7 +814,7 @@
 
 <a id="methods-2026-diagrams"></a>
 
-#### 图形、谜题与心理旋转
+#### <a href="#methods-2026"><img align="right" alt="2026 方法" src="assets/methods-2026-zh.svg" height="22"></a>`10` &nbsp;图形、谜题与心理旋转
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -805,7 +830,7 @@
 
 <a id="methods-2026-cartography"></a>
 
-#### 地图与地理空间推理
+#### <a href="#methods-2026"><img align="right" alt="2026 方法" src="assets/methods-2026-zh.svg" height="22"></a>`11` &nbsp;地图与地理空间推理
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -815,7 +840,7 @@
 
 <a id="methods-2026-tools"></a>
 
-#### 提示、程序与工具调用
+#### <a href="#methods-2026"><img align="right" alt="2026 方法" src="assets/methods-2026-zh.svg" height="22"></a>`13` &nbsp;提示、程序与工具调用
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -859,7 +884,7 @@
 
 <a id="methods-2026-learning"></a>
 
-#### 训练数据与监督学习
+#### <a href="#methods-2026"><img align="right" alt="2026 方法" src="assets/methods-2026-zh.svg" height="22"></a>`14` &nbsp;训练数据与监督学习
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -887,7 +912,7 @@
 
 <a id="methods-2026-reward"></a>
 
-#### 强化学习与偏好优化
+#### <a href="#methods-2026"><img align="right" alt="2026 方法" src="assets/methods-2026-zh.svg" height="22"></a>`15` &nbsp;强化学习与偏好优化
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -931,7 +956,7 @@
 
 <a id="methods-2026-distillation"></a>
 
-#### 知识蒸馏
+#### <a href="#methods-2026"><img align="right" alt="2026 方法" src="assets/methods-2026-zh.svg" height="22"></a>`16` &nbsp;知识蒸馏
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -950,7 +975,7 @@
 
 <a id="methods-2026-compression"></a>
 
-#### 选帧与视觉标记压缩
+#### <a href="#methods-2026"><img align="right" alt="2026 方法" src="assets/methods-2026-zh.svg" height="22"></a>`17` &nbsp;选帧与视觉标记压缩
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -970,17 +995,17 @@
 | DARE | [Efficient Multimodal Spatial Reasoning via Dynamic and Asymmetric Routing](https://openreview.net/forum?id=BQASoLmREU) | ICLR 2026 | — |
 | MSSR | [Pursuing Minimal Sufficiency in Spatial Reasoning](https://arxiv.org/abs/2510.16688) | [ICLR 2026](https://openreview.net/forum?id=bZAKJwyn1n) | [GitHub](https://github.com/gyj155/mssr) |
 
+[↑ 返回目录](#index)
+
 ## 2025
 
 <a id="benchmarks-2025"></a>
 
-### 评测基准
-
-[综合](#benchmarks-2025-ability) · [关系](#benchmarks-2025-grounding) · [三维几何](#benchmarks-2025-geometry) · [多视图](#benchmarks-2025-views) · [场景布局](#benchmarks-2025-maps) · [空间记忆](#benchmarks-2025-memory) · [运动](#benchmarks-2025-video) · [导航](#benchmarks-2025-navigation) · [操作](#benchmarks-2025-robotics) · [图形](#benchmarks-2025-diagrams) · [地理空间](#benchmarks-2025-cartography) · [鲁棒性](#benchmarks-2025-diagnostics)
+### <img src="assets/benchmarks.svg" width="26" height="26" align="absmiddle" alt=""> &nbsp;基准
 
 <a id="benchmarks-2025-ability"></a>
 
-#### 综合空间推理
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 基准" src="assets/benchmarks-2025-zh.svg" height="22"></a>`01` &nbsp;综合空间推理
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -998,7 +1023,7 @@
 
 <a id="benchmarks-2025-grounding"></a>
 
-#### 空间关系与指代定位
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 基准" src="assets/benchmarks-2025-zh.svg" height="22"></a>`02` &nbsp;空间关系与指代定位
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1017,7 +1042,7 @@
 
 <a id="benchmarks-2025-geometry"></a>
 
-#### 尺度估计与三维几何
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 基准" src="assets/benchmarks-2025-zh.svg" height="22"></a>`03` &nbsp;尺度估计与三维几何
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1037,7 +1062,7 @@
 
 <a id="benchmarks-2025-views"></a>
 
-#### 视角转换与多视图推理
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 基准" src="assets/benchmarks-2025-zh.svg" height="22"></a>`04` &nbsp;视角转换与多视图推理
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1053,7 +1078,7 @@
 
 <a id="benchmarks-2025-maps"></a>
 
-#### 认知地图与场景布局
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 基准" src="assets/benchmarks-2025-zh.svg" height="22"></a>`05` &nbsp;认知地图与场景布局
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1064,7 +1089,7 @@
 
 <a id="benchmarks-2025-memory"></a>
 
-#### 空间记忆与流式视频
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 基准" src="assets/benchmarks-2025-zh.svg" height="22"></a>`06` &nbsp;空间记忆与流式视频
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1073,7 +1098,7 @@
 
 <a id="benchmarks-2025-video"></a>
 
-#### 运动与时空推理
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 基准" src="assets/benchmarks-2025-zh.svg" height="22"></a>`07` &nbsp;运动与时空推理
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1091,7 +1116,7 @@
 
 <a id="benchmarks-2025-navigation"></a>
 
-#### 导航与驾驶
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 基准" src="assets/benchmarks-2025-zh.svg" height="22"></a>`08` &nbsp;导航与驾驶
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1106,7 +1131,7 @@
 
 <a id="benchmarks-2025-robotics"></a>
 
-#### 物体操作与物理交互
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 基准" src="assets/benchmarks-2025-zh.svg" height="22"></a>`09` &nbsp;物体操作与物理交互
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1117,7 +1142,7 @@
 
 <a id="benchmarks-2025-diagrams"></a>
 
-#### 图形、谜题与心理旋转
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 基准" src="assets/benchmarks-2025-zh.svg" height="22"></a>`10` &nbsp;图形、谜题与心理旋转
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1139,7 +1164,7 @@
 
 <a id="benchmarks-2025-cartography"></a>
 
-#### 地图与地理空间推理
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 基准" src="assets/benchmarks-2025-zh.svg" height="22"></a>`11` &nbsp;地图与地理空间推理
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1151,7 +1176,7 @@
 
 <a id="benchmarks-2025-diagnostics"></a>
 
-#### 偏差与鲁棒性
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 基准" src="assets/benchmarks-2025-zh.svg" height="22"></a>`12` &nbsp;偏差与鲁棒性
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1163,15 +1188,15 @@
 | COMFORT | [Do Vision-Language Models Represent Space and How? Evaluating Spatial Frame of Reference Under Ambiguities](https://arxiv.org/abs/2410.17385) | [ICLR 2025](https://openreview.net/forum?id=84pDoCD4lH) | — |
 | SPACE | [Does Spatial Cognition Emerge in Frontier Models?](https://arxiv.org/abs/2410.06468) | [ICLR 2025](https://openreview.net/forum?id=WK6K1FMEQ1) | [GitHub](https://github.com/apple-aiml-research/ml-space-benchmark) |
 
+[↑ 返回目录](#index)
+
 <a id="methods-2025"></a>
 
-### 推理方法
-
-[关系](#methods-2025-grounding) · [三维几何](#methods-2025-geometry) · [多视图](#methods-2025-views) · [场景布局](#methods-2025-maps) · [空间记忆](#methods-2025-memory) · [运动](#methods-2025-video) · [导航](#methods-2025-navigation) · [操作](#methods-2025-robotics) · [图形](#methods-2025-diagrams) · [地理空间](#methods-2025-cartography) · [工具](#methods-2025-tools) · [监督学习](#methods-2025-learning) · [强化学习](#methods-2025-reward) · [蒸馏](#methods-2025-distillation)
+### <img src="assets/methods.svg" width="26" height="26" align="absmiddle" alt=""> &nbsp;方法
 
 <a id="methods-2025-grounding"></a>
 
-#### 空间关系与指代定位
+#### <a href="#methods-2025"><img align="right" alt="2025 方法" src="assets/methods-2025-zh.svg" height="22"></a>`02` &nbsp;空间关系与指代定位
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1191,7 +1216,7 @@
 
 <a id="methods-2025-geometry"></a>
 
-#### 尺度估计与三维几何
+#### <a href="#methods-2025"><img align="right" alt="2025 方法" src="assets/methods-2025-zh.svg" height="22"></a>`03` &nbsp;尺度估计与三维几何
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1221,7 +1246,7 @@
 
 <a id="methods-2025-views"></a>
 
-#### 视角转换与多视图推理
+#### <a href="#methods-2025"><img align="right" alt="2025 方法" src="assets/methods-2025-zh.svg" height="22"></a>`04` &nbsp;视角转换与多视图推理
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1237,7 +1262,7 @@
 
 <a id="methods-2025-maps"></a>
 
-#### 认知地图与场景布局
+#### <a href="#methods-2025"><img align="right" alt="2025 方法" src="assets/methods-2025-zh.svg" height="22"></a>`05` &nbsp;认知地图与场景布局
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1254,7 +1279,7 @@
 
 <a id="methods-2025-memory"></a>
 
-#### 空间记忆与流式视频
+#### <a href="#methods-2025"><img align="right" alt="2025 方法" src="assets/methods-2025-zh.svg" height="22"></a>`06` &nbsp;空间记忆与流式视频
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1263,7 +1288,7 @@
 
 <a id="methods-2025-video"></a>
 
-#### 运动与时空推理
+#### <a href="#methods-2025"><img align="right" alt="2025 方法" src="assets/methods-2025-zh.svg" height="22"></a>`07` &nbsp;运动与时空推理
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1280,7 +1305,7 @@
 
 <a id="methods-2025-navigation"></a>
 
-#### 导航与驾驶
+#### <a href="#methods-2025"><img align="right" alt="2025 方法" src="assets/methods-2025-zh.svg" height="22"></a>`08` &nbsp;导航与驾驶
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1301,7 +1326,7 @@
 
 <a id="methods-2025-robotics"></a>
 
-#### 物体操作与物理交互
+#### <a href="#methods-2025"><img align="right" alt="2025 方法" src="assets/methods-2025-zh.svg" height="22"></a>`09` &nbsp;物体操作与物理交互
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1321,7 +1346,7 @@
 
 <a id="methods-2025-diagrams"></a>
 
-#### 图形、谜题与心理旋转
+#### <a href="#methods-2025"><img align="right" alt="2025 方法" src="assets/methods-2025-zh.svg" height="22"></a>`10` &nbsp;图形、谜题与心理旋转
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1329,7 +1354,7 @@
 
 <a id="methods-2025-cartography"></a>
 
-#### 地图与地理空间推理
+#### <a href="#methods-2025"><img align="right" alt="2025 方法" src="assets/methods-2025-zh.svg" height="22"></a>`11` &nbsp;地图与地理空间推理
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1337,7 +1362,7 @@
 
 <a id="methods-2025-tools"></a>
 
-#### 提示、程序与工具调用
+#### <a href="#methods-2025"><img align="right" alt="2025 方法" src="assets/methods-2025-zh.svg" height="22"></a>`13` &nbsp;提示、程序与工具调用
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1348,7 +1373,7 @@
 
 <a id="methods-2025-learning"></a>
 
-#### 训练数据与监督学习
+#### <a href="#methods-2025"><img align="right" alt="2025 方法" src="assets/methods-2025-zh.svg" height="22"></a>`14` &nbsp;训练数据与监督学习
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1368,7 +1393,7 @@
 
 <a id="methods-2025-reward"></a>
 
-#### 强化学习与偏好优化
+#### <a href="#methods-2025"><img align="right" alt="2025 方法" src="assets/methods-2025-zh.svg" height="22"></a>`15` &nbsp;强化学习与偏好优化
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1390,24 +1415,24 @@
 
 <a id="methods-2025-distillation"></a>
 
-#### 知识蒸馏
+#### <a href="#methods-2025"><img align="right" alt="2025 方法" src="assets/methods-2025-zh.svg" height="22"></a>`16` &nbsp;知识蒸馏
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
 | SpatialTraceGen | [SpatialTraceGen: High-Fidelity Traces for Efficient VLM Spatial Reasoning Distillation](https://arxiv.org/abs/2511.00054) | arXiv 2025 | — |
 | Geometric Distillation | [3D-Aware Vision-Language Models Fine-Tuning with Geometric Distillation](https://arxiv.org/abs/2506.09883) | [EMNLP Findings 2025](https://aclanthology.org/2025.findings-emnlp.562/) | — |
 
+[↑ 返回目录](#index)
+
 ## 2024
 
 <a id="benchmarks-2024"></a>
 
-### 评测基准
-
-[关系](#benchmarks-2024-grounding) · [三维几何](#benchmarks-2024-geometry) · [多视图](#benchmarks-2024-views) · [导航](#benchmarks-2024-navigation) · [图形](#benchmarks-2024-diagrams) · [地理空间](#benchmarks-2024-cartography)
+### <img src="assets/benchmarks.svg" width="26" height="26" align="absmiddle" alt=""> &nbsp;基准
 
 <a id="benchmarks-2024-grounding"></a>
 
-#### 空间关系与指代定位
+#### <a href="#benchmarks-2024"><img align="right" alt="2024 基准" src="assets/benchmarks-2024-zh.svg" height="22"></a>`02` &nbsp;空间关系与指代定位
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1418,7 +1443,7 @@
 
 <a id="benchmarks-2024-geometry"></a>
 
-#### 尺度估计与三维几何
+#### <a href="#benchmarks-2024"><img align="right" alt="2024 基准" src="assets/benchmarks-2024-zh.svg" height="22"></a>`03` &nbsp;尺度估计与三维几何
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1428,7 +1453,7 @@
 
 <a id="benchmarks-2024-views"></a>
 
-#### 视角转换与多视图推理
+#### <a href="#benchmarks-2024"><img align="right" alt="2024 基准" src="assets/benchmarks-2024-zh.svg" height="22"></a>`04` &nbsp;视角转换与多视图推理
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1438,7 +1463,7 @@
 
 <a id="benchmarks-2024-navigation"></a>
 
-#### 导航与驾驶
+#### <a href="#benchmarks-2024"><img align="right" alt="2024 基准" src="assets/benchmarks-2024-zh.svg" height="22"></a>`08` &nbsp;导航与驾驶
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1446,7 +1471,7 @@
 
 <a id="benchmarks-2024-diagrams"></a>
 
-#### 图形、谜题与心理旋转
+#### <a href="#benchmarks-2024"><img align="right" alt="2024 基准" src="assets/benchmarks-2024-zh.svg" height="22"></a>`10` &nbsp;图形、谜题与心理旋转
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1454,21 +1479,21 @@
 
 <a id="benchmarks-2024-cartography"></a>
 
-#### 地图与地理空间推理
+#### <a href="#benchmarks-2024"><img align="right" alt="2024 基准" src="assets/benchmarks-2024-zh.svg" height="22"></a>`11` &nbsp;地图与地理空间推理
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
 |  | [Multimodal Self-Instruct: Synthetic Abstract Image and Visual Reasoning Instruction Using Language Model](https://arxiv.org/abs/2407.07053) | [EMNLP 2024](https://aclanthology.org/2024.emnlp-main.1072/) | [GitHub](https://github.com/zwq2018/Multi-modal-Self-instruct) |
 
+[↑ 返回目录](#index)
+
 <a id="methods-2024"></a>
 
-### 推理方法
-
-[关系](#methods-2024-grounding) · [三维几何](#methods-2024-geometry) · [多视图](#methods-2024-views) · [导航](#methods-2024-navigation) · [操作](#methods-2024-robotics) · [图形](#methods-2024-diagrams) · [地理空间](#methods-2024-cartography) · [工具](#methods-2024-tools) · [监督学习](#methods-2024-learning)
+### <img src="assets/methods.svg" width="26" height="26" align="absmiddle" alt=""> &nbsp;方法
 
 <a id="methods-2024-grounding"></a>
 
-#### 空间关系与指代定位
+#### <a href="#methods-2024"><img align="right" alt="2024 方法" src="assets/methods-2024-zh.svg" height="22"></a>`02` &nbsp;空间关系与指代定位
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1476,7 +1501,7 @@
 
 <a id="methods-2024-geometry"></a>
 
-#### 尺度估计与三维几何
+#### <a href="#methods-2024"><img align="right" alt="2024 方法" src="assets/methods-2024-zh.svg" height="22"></a>`03` &nbsp;尺度估计与三维几何
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1485,7 +1510,7 @@
 
 <a id="methods-2024-views"></a>
 
-#### 视角转换与多视图推理
+#### <a href="#methods-2024"><img align="right" alt="2024 方法" src="assets/methods-2024-zh.svg" height="22"></a>`04` &nbsp;视角转换与多视图推理
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1494,7 +1519,7 @@
 
 <a id="methods-2024-navigation"></a>
 
-#### 导航与驾驶
+#### <a href="#methods-2024"><img align="right" alt="2024 方法" src="assets/methods-2024-zh.svg" height="22"></a>`08` &nbsp;导航与驾驶
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1502,7 +1527,7 @@
 
 <a id="methods-2024-robotics"></a>
 
-#### 物体操作与物理交互
+#### <a href="#methods-2024"><img align="right" alt="2024 方法" src="assets/methods-2024-zh.svg" height="22"></a>`09` &nbsp;物体操作与物理交互
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1511,7 +1536,7 @@
 
 <a id="methods-2024-diagrams"></a>
 
-#### 图形、谜题与心理旋转
+#### <a href="#methods-2024"><img align="right" alt="2024 方法" src="assets/methods-2024-zh.svg" height="22"></a>`10` &nbsp;图形、谜题与心理旋转
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1519,7 +1544,7 @@
 
 <a id="methods-2024-cartography"></a>
 
-#### 地图与地理空间推理
+#### <a href="#methods-2024"><img align="right" alt="2024 方法" src="assets/methods-2024-zh.svg" height="22"></a>`11` &nbsp;地图与地理空间推理
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1527,7 +1552,7 @@
 
 <a id="methods-2024-tools"></a>
 
-#### 提示、程序与工具调用
+#### <a href="#methods-2024"><img align="right" alt="2024 方法" src="assets/methods-2024-zh.svg" height="22"></a>`13` &nbsp;提示、程序与工具调用
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
@@ -1535,10 +1560,12 @@
 
 <a id="methods-2024-learning"></a>
 
-#### 训练数据与监督学习
+#### <a href="#methods-2024"><img align="right" alt="2024 方法" src="assets/methods-2024-zh.svg" height="22"></a>`14` &nbsp;训练数据与监督学习
 
 | 名称 | 论文标题 | 会议或期刊 | 代码 |
 |---|---|---|---|
 | REVISION | [REVISION: Rendering Tools Enable Spatial Fidelity in Vision-Language Models](https://arxiv.org/abs/2408.02231) | [ECCV 2024](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/04416.pdf) | — |
+
+[↑ 返回目录](#index)
 
 [中文导读](docs/all.md) · [综述与分析](docs/analysis.md) · [研究脉络](docs/atlas.md) · [离线检索](index.html) · [相邻研究](docs/related.md) · [收录范围](docs/scope.md) · [CSV](data/papers.csv) · [BibTeX](data/papers.bib) · [补充论文](CONTRIBUTING.md)

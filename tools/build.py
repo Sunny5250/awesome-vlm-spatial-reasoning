@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 import atlas
 import verify
-from directory import FAMILIES, SHORT, bibliography, link, md, table
+from directory import FAMILIES, bibliography, link, md, table
 
 ROOT = Path(__file__).resolve().parents[1]
 START, END = "2024-06-26", "2026-12-26"
@@ -24,6 +24,10 @@ ROLES = {
 }
 TITLE = "# Awesome VLM Spatial Reasoning [![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome)"
 HEAD = [["Name", "Title", "Venue", "Code"], ["名称", "论文标题", "会议或期刊", "代码"]]
+SECTIONS = {
+    "benchmarks": ("Benchmarks", "基准"),
+    "methods": ("Methods", "方法"),
+}
 
 
 def read(name):
@@ -48,51 +52,95 @@ def row(p, kind=None):
     return [md(p[kind + "_name"]), *cells] if kind else cells
 
 
-def homepage(rows, lang):
-    sections = [
-        ("benchmarks", "B", ("Benchmarks", "评测基准")),
-        ("methods", "M", ("Methods", "推理方法")),
-    ]
+def group_papers(rows):
+    groups = {}
+    for p in rows:
+        year = published(p)
+        for flag in ROLES[p["role"]]:
+            if flag == "B":
+                slug = "benchmarks"
+                topic = p["benchmark_topic"] or p["topic"]
+            elif flag == "M":
+                slug = "methods"
+                topic = p["topic"]
+            else:
+                continue
+            groups.setdefault((year, slug), {}).setdefault(topic, []).append(p)
+    return groups
+
+
+def section_badge(year, slug, lang):
+    color = "#087b72" if slug == "benchmarks" else "#5a49b5"
+    width = 92 if lang else (142 if slug == "benchmarks" else 118)
+    title = SECTIONS[slug][lang]
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="22" viewBox="0 0 {width} 22">
+  <rect width="{width}" height="22" rx="5" fill="{color}"/>
+  <path d="M41 5v12" stroke="white" stroke-opacity=".45"/>
+  <g font-family="Arial,'Noto Sans CJK SC',sans-serif" font-weight="600" font-size="12" fill="white">
+    <text x="7" y="15">{year}</text>
+    <text x="48" y="15">{title}</text>
+  </g>
+  <path transform="translate({width - 11} 11)" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none" d="M0 4V-4 M-3 -1L0 -4 3 -1"/>
+</svg>"""
+
+
+def homepage(groups, lang):
+    locale = ("en", "zh")[lang]
     header = [
         "**English** · [简体中文](README.zh-CN.md)",
-        "[English](README.md) · **简体中文**",
+        "[English](README.md) · **简体中文** · [中文导读](docs/all.md)",
     ][lang]
-    nav, body = [], []
-    for year in sorted({published(r) for r in rows}, reverse=True):
-        entries = [r for r in rows if published(r) == year]
+    browse = ("Browse by research area", "按研究方向浏览")[lang]
+    back = link(("↑ Back to index", "↑ 返回目录")[lang], "#index")
+    numbers = {topic: f"{n:02}" for n, topic in enumerate(FAMILIES, 1)}
+    nav, body, area_links = [], [], {}
+    for year in sorted({y for y, _ in groups}, reverse=True):
         body.append("## " + year)
         links = []
-        for slug, flag, names in sections:
-            selected = [r for r in entries if flag in ROLES[r["role"]]]
+        for slug, names in SECTIONS.items():
+            selected = groups.get((year, slug))
             if not selected:
                 continue
             anchor = f"{slug}-{year}"
             links.append(link(names[lang], "#" + anchor))
-            groups = {}
-            for p in selected:
-                topic = (
-                    p["benchmark_topic"]
-                    if flag == "B" and p["benchmark_topic"]
-                    else p["topic"]
-                )
-                groups.setdefault(topic, []).append(p)
-            ordered = [topic for topic in FAMILIES if topic in groups]
-            directions = " · ".join(
-                link(SHORT[k][lang], f"#{anchor}-{k}") for k in ordered
+            icon = f'<img src="assets/{slug}.svg" width="26" height="26" align="absmiddle" alt="">'
+            body.extend([f'<a id="{anchor}"></a>', f"### {icon} &nbsp;{names[lang]}"])
+            badge = (
+                f'<a href="#{anchor}"><img align="right" alt="{year} {names[lang]}" '
+                f'src="assets/{anchor}-{locale}.svg" height="22"></a>'
             )
-            body.extend([f'<a id="{anchor}"></a>', "### " + names[lang], directions])
-            for k in ordered:
+            for topic, labels in FAMILIES.items():
+                if topic not in selected:
+                    continue
+                target = f"{anchor}-{topic}"
+                area_links.setdefault((topic, slug), []).append(
+                    link(year, "#" + target)
+                )
                 body.extend(
                     [
-                        f'<a id="{anchor}-{k}"></a>',
-                        "#### " + FAMILIES[k][lang],
+                        f'<a id="{target}"></a>',
+                        f"#### {badge}`{numbers[topic]}` &nbsp;{labels[lang]}",
                         table(
                             HEAD[lang],
-                            [row(p, slug.removesuffix("s")) for p in groups[k]],
+                            [row(p, slug.removesuffix("s")) for p in selected[topic]],
                         ),
                     ]
                 )
-        nav.append(f"**[{year}](#{year})**　" + " · ".join(links))
+            body.append(back)
+        nav.append(f"**[{year}](#{year})**　" + "　·　".join(links))
+
+    columns = [
+        ("Research Area", "研究方向")[lang],
+        *(s[lang] for s in SECTIONS.values()),
+    ]
+    areas = []
+    for topic, labels in FAMILIES.items():
+        cells = [" · ".join(area_links.get((topic, slug), [])) for slug in SECTIONS]
+        if any(cells):
+            areas.append(
+                [f"`{numbers[topic]}` {labels[lang]}", *(c or "—" for c in cells)]
+            )
+
     footer = [
         ("Reading notes", "中文导读", "docs/all.md"),
         ("Surveys & analyses", "综述与分析", "docs/analysis.md"),
@@ -107,8 +155,12 @@ def homepage(rows, lang):
     return "\n\n".join(
         [
             TITLE,
+            '<a id="index"></a>',
             header,
             "<br>\n".join(nav),
+            f"<details>\n<summary><strong>{browse}</strong></summary>",
+            table(columns, areas),
+            "</details>",
             *body,
             " · ".join(link(i[lang], i[2]) for i in footer),
         ]
@@ -257,7 +309,7 @@ def build(check):
 
     rows, related, guides = read("papers"), read("related"), read("guides")
     verify.inputs(rows, related, guides, START, END, FAMILIES, ROLES)
-    primary = [p for p in rows if "Benchmark" in p["role"] or "Method" in p["role"]]
+    groups = group_papers(rows)
     lists = {
         "all": ("VLM 空间推理", rows),
         "benchmarks": ("评测基准", [r for r in rows if "Benchmark" in r["role"]]),
@@ -269,8 +321,10 @@ def build(check):
         "code": ("代码", [r for r in rows if r["code"]]),
         "related": ("Related work · 相邻研究", related),
     }
-    for i, filename in enumerate(("README.md", "README.zh-CN.md")):
-        write(filename, homepage(primary, i))
+    for i, locale in enumerate(("en", "zh")):
+        for year, slug in groups:
+            write(f"assets/{slug}-{year}-{locale}.svg", section_badge(year, slug, i))
+        write("README.zh-CN.md" if i else "README.md", homepage(groups, i))
     for name, (title, subset) in lists.items():
         if name not in ("benchmarks", "methods"):
             write(f"docs/{name}.md", list_page(name, title, subset))

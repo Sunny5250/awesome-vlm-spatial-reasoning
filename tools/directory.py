@@ -4,7 +4,7 @@ import html
 import re
 
 
-# Order within a benchmark or method section.
+# Keep this order stable for the numbered research areas in both READMEs.
 FAMILIES = {
     "ability": ("General Spatial Reasoning", "综合空间推理"),
     "grounding": ("Spatial Relations & Grounding", "空间关系与指代定位"),
@@ -27,26 +27,6 @@ FAMILIES = {
     "distillation": ("Knowledge Distillation", "知识蒸馏"),
     "compression": ("Frame Selection & Token Compression", "选帧与视觉标记压缩"),
     "reviews": ("Surveys", "综述"),
-}
-
-SHORT = {
-    "ability": ("General", "综合"),
-    "grounding": ("Relations", "关系"),
-    "geometry": ("3D Geometry", "三维几何"),
-    "views": ("Multi-View", "多视图"),
-    "maps": ("Layouts", "场景布局"),
-    "memory": ("Memory", "空间记忆"),
-    "video": ("Motion", "运动"),
-    "navigation": ("Navigation", "导航"),
-    "robotics": ("Manipulation", "操作"),
-    "diagrams": ("Diagrams", "图形"),
-    "cartography": ("Geospatial", "地理空间"),
-    "diagnostics": ("Robustness", "鲁棒性"),
-    "tools": ("Tools", "工具"),
-    "learning": ("Supervision", "监督学习"),
-    "reward": ("RL", "强化学习"),
-    "distillation": ("Distillation", "蒸馏"),
-    "compression": ("Compression", "压缩"),
 }
 
 

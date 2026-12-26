@@ -1,22 +1,47 @@
 # Awesome VLM Spatial Reasoning [![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome)
 
+<a id="index"></a>
+
 **English** · [简体中文](README.zh-CN.md)
 
-**[2026](#2026)**　[Benchmarks](#benchmarks-2026) · [Methods](#methods-2026)<br>
-**[2025](#2025)**　[Benchmarks](#benchmarks-2025) · [Methods](#methods-2025)<br>
-**[2024](#2024)**　[Benchmarks](#benchmarks-2024) · [Methods](#methods-2024)
+**[2026](#2026)**　[Benchmarks](#benchmarks-2026)　·　[Methods](#methods-2026)<br>
+**[2025](#2025)**　[Benchmarks](#benchmarks-2025)　·　[Methods](#methods-2025)<br>
+**[2024](#2024)**　[Benchmarks](#benchmarks-2024)　·　[Methods](#methods-2024)
+
+<details>
+<summary><strong>Browse by research area</strong></summary>
+
+| Research Area | Benchmarks | Methods |
+|---|---|---|
+| `01` General Spatial Reasoning | [2026](#benchmarks-2026-ability) · [2025](#benchmarks-2025-ability) | — |
+| `02` Spatial Relations & Grounding | [2026](#benchmarks-2026-grounding) · [2025](#benchmarks-2025-grounding) · [2024](#benchmarks-2024-grounding) | [2026](#methods-2026-grounding) · [2025](#methods-2025-grounding) · [2024](#methods-2024-grounding) |
+| `03` Metric Reasoning & 3D Geometry | [2026](#benchmarks-2026-geometry) · [2025](#benchmarks-2025-geometry) · [2024](#benchmarks-2024-geometry) | [2026](#methods-2026-geometry) · [2025](#methods-2025-geometry) · [2024](#methods-2024-geometry) |
+| `04` Perspective Taking & Multi-View Reasoning | [2026](#benchmarks-2026-views) · [2025](#benchmarks-2025-views) · [2024](#benchmarks-2024-views) | [2026](#methods-2026-views) · [2025](#methods-2025-views) · [2024](#methods-2024-views) |
+| `05` Cognitive Maps & Scene Layouts | [2026](#benchmarks-2026-maps) · [2025](#benchmarks-2025-maps) | [2026](#methods-2026-maps) · [2025](#methods-2025-maps) |
+| `06` Spatial Memory & Streaming Video | [2026](#benchmarks-2026-memory) · [2025](#benchmarks-2025-memory) | [2026](#methods-2026-memory) · [2025](#methods-2025-memory) |
+| `07` Motion & Spatiotemporal Reasoning | [2026](#benchmarks-2026-video) · [2025](#benchmarks-2025-video) | [2026](#methods-2026-video) · [2025](#methods-2025-video) |
+| `08` Navigation & Driving | [2026](#benchmarks-2026-navigation) · [2025](#benchmarks-2025-navigation) · [2024](#benchmarks-2024-navigation) | [2026](#methods-2026-navigation) · [2025](#methods-2025-navigation) · [2024](#methods-2024-navigation) |
+| `09` Manipulation & Physical Interaction | [2026](#benchmarks-2026-robotics) · [2025](#benchmarks-2025-robotics) | [2026](#methods-2026-robotics) · [2025](#methods-2025-robotics) · [2024](#methods-2024-robotics) |
+| `10` Diagrams, Puzzles & Mental Rotation | [2026](#benchmarks-2026-diagrams) · [2025](#benchmarks-2025-diagrams) · [2024](#benchmarks-2024-diagrams) | [2026](#methods-2026-diagrams) · [2025](#methods-2025-diagrams) · [2024](#methods-2024-diagrams) |
+| `11` Maps & Geospatial Reasoning | [2026](#benchmarks-2026-cartography) · [2025](#benchmarks-2025-cartography) · [2024](#benchmarks-2024-cartography) | [2026](#methods-2026-cartography) · [2025](#methods-2025-cartography) · [2024](#methods-2024-cartography) |
+| `12` Bias & Robustness | [2026](#benchmarks-2026-diagnostics) · [2025](#benchmarks-2025-diagnostics) | — |
+| `13` Prompting, Programs & Tool Use | — | [2026](#methods-2026-tools) · [2025](#methods-2025-tools) · [2024](#methods-2024-tools) |
+| `14` Training Data & Supervision | — | [2026](#methods-2026-learning) · [2025](#methods-2025-learning) · [2024](#methods-2024-learning) |
+| `15` Reinforcement Learning & Preference Optimization | — | [2026](#methods-2026-reward) · [2025](#methods-2025-reward) |
+| `16` Knowledge Distillation | — | [2026](#methods-2026-distillation) · [2025](#methods-2025-distillation) |
+| `17` Frame Selection & Token Compression | — | [2026](#methods-2026-compression) |
+
+</details>
 
 ## 2026
 
 <a id="benchmarks-2026"></a>
 
-### Benchmarks
-
-[General](#benchmarks-2026-ability) · [Relations](#benchmarks-2026-grounding) · [3D Geometry](#benchmarks-2026-geometry) · [Multi-View](#benchmarks-2026-views) · [Layouts](#benchmarks-2026-maps) · [Memory](#benchmarks-2026-memory) · [Motion](#benchmarks-2026-video) · [Navigation](#benchmarks-2026-navigation) · [Manipulation](#benchmarks-2026-robotics) · [Diagrams](#benchmarks-2026-diagrams) · [Geospatial](#benchmarks-2026-cartography) · [Robustness](#benchmarks-2026-diagnostics)
+### <img src="assets/benchmarks.svg" width="26" height="26" align="absmiddle" alt=""> &nbsp;Benchmarks
 
 <a id="benchmarks-2026-ability"></a>
 
-#### General Spatial Reasoning
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 Benchmarks" src="assets/benchmarks-2026-en.svg" height="22"></a>`01` &nbsp;General Spatial Reasoning
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -37,7 +62,7 @@
 
 <a id="benchmarks-2026-grounding"></a>
 
-#### Spatial Relations & Grounding
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 Benchmarks" src="assets/benchmarks-2026-en.svg" height="22"></a>`02` &nbsp;Spatial Relations & Grounding
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -70,7 +95,7 @@
 
 <a id="benchmarks-2026-geometry"></a>
 
-#### Metric Reasoning & 3D Geometry
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 Benchmarks" src="assets/benchmarks-2026-en.svg" height="22"></a>`03` &nbsp;Metric Reasoning & 3D Geometry
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -106,7 +131,7 @@
 
 <a id="benchmarks-2026-views"></a>
 
-#### Perspective Taking & Multi-View Reasoning
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 Benchmarks" src="assets/benchmarks-2026-en.svg" height="22"></a>`04` &nbsp;Perspective Taking & Multi-View Reasoning
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -163,7 +188,7 @@
 
 <a id="benchmarks-2026-maps"></a>
 
-#### Cognitive Maps & Scene Layouts
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 Benchmarks" src="assets/benchmarks-2026-en.svg" height="22"></a>`05` &nbsp;Cognitive Maps & Scene Layouts
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -183,7 +208,7 @@
 
 <a id="benchmarks-2026-memory"></a>
 
-#### Spatial Memory & Streaming Video
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 Benchmarks" src="assets/benchmarks-2026-en.svg" height="22"></a>`06` &nbsp;Spatial Memory & Streaming Video
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -209,7 +234,7 @@
 
 <a id="benchmarks-2026-video"></a>
 
-#### Motion & Spatiotemporal Reasoning
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 Benchmarks" src="assets/benchmarks-2026-en.svg" height="22"></a>`07` &nbsp;Motion & Spatiotemporal Reasoning
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -252,7 +277,7 @@
 
 <a id="benchmarks-2026-navigation"></a>
 
-#### Navigation & Driving
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 Benchmarks" src="assets/benchmarks-2026-en.svg" height="22"></a>`08` &nbsp;Navigation & Driving
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -286,7 +311,7 @@
 
 <a id="benchmarks-2026-robotics"></a>
 
-#### Manipulation & Physical Interaction
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 Benchmarks" src="assets/benchmarks-2026-en.svg" height="22"></a>`09` &nbsp;Manipulation & Physical Interaction
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -313,7 +338,7 @@
 
 <a id="benchmarks-2026-diagrams"></a>
 
-#### Diagrams, Puzzles & Mental Rotation
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 Benchmarks" src="assets/benchmarks-2026-en.svg" height="22"></a>`10` &nbsp;Diagrams, Puzzles & Mental Rotation
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -348,7 +373,7 @@
 
 <a id="benchmarks-2026-cartography"></a>
 
-#### Maps & Geospatial Reasoning
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 Benchmarks" src="assets/benchmarks-2026-en.svg" height="22"></a>`11` &nbsp;Maps & Geospatial Reasoning
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -366,7 +391,7 @@
 
 <a id="benchmarks-2026-diagnostics"></a>
 
-#### Bias & Robustness
+#### <a href="#benchmarks-2026"><img align="right" alt="2026 Benchmarks" src="assets/benchmarks-2026-en.svg" height="22"></a>`12` &nbsp;Bias & Robustness
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -398,15 +423,15 @@
 | ESPIRE | [ESPIRE: A Diagnostic Benchmark for Embodied Spatial Reasoning of Vision-Language Models](https://arxiv.org/abs/2603.13033) | arXiv 2026 | — |
 | FlipSet | [Egocentric Bias in Vision-Language Models](https://arxiv.org/abs/2602.15892) | CogSci 2026 | — |
 
+[↑ Back to index](#index)
+
 <a id="methods-2026"></a>
 
-### Methods
-
-[Relations](#methods-2026-grounding) · [3D Geometry](#methods-2026-geometry) · [Multi-View](#methods-2026-views) · [Layouts](#methods-2026-maps) · [Memory](#methods-2026-memory) · [Motion](#methods-2026-video) · [Navigation](#methods-2026-navigation) · [Manipulation](#methods-2026-robotics) · [Diagrams](#methods-2026-diagrams) · [Geospatial](#methods-2026-cartography) · [Tools](#methods-2026-tools) · [Supervision](#methods-2026-learning) · [RL](#methods-2026-reward) · [Distillation](#methods-2026-distillation) · [Compression](#methods-2026-compression)
+### <img src="assets/methods.svg" width="26" height="26" align="absmiddle" alt=""> &nbsp;Methods
 
 <a id="methods-2026-grounding"></a>
 
-#### Spatial Relations & Grounding
+#### <a href="#methods-2026"><img align="right" alt="2026 Methods" src="assets/methods-2026-en.svg" height="22"></a>`02` &nbsp;Spatial Relations & Grounding
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -449,7 +474,7 @@
 
 <a id="methods-2026-geometry"></a>
 
-#### Metric Reasoning & 3D Geometry
+#### <a href="#methods-2026"><img align="right" alt="2026 Methods" src="assets/methods-2026-en.svg" height="22"></a>`03` &nbsp;Metric Reasoning & 3D Geometry
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -525,7 +550,7 @@
 
 <a id="methods-2026-views"></a>
 
-#### Perspective Taking & Multi-View Reasoning
+#### <a href="#methods-2026"><img align="right" alt="2026 Methods" src="assets/methods-2026-en.svg" height="22"></a>`04` &nbsp;Perspective Taking & Multi-View Reasoning
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -607,7 +632,7 @@
 
 <a id="methods-2026-maps"></a>
 
-#### Cognitive Maps & Scene Layouts
+#### <a href="#methods-2026"><img align="right" alt="2026 Methods" src="assets/methods-2026-en.svg" height="22"></a>`05` &nbsp;Cognitive Maps & Scene Layouts
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -652,7 +677,7 @@
 
 <a id="methods-2026-memory"></a>
 
-#### Spatial Memory & Streaming Video
+#### <a href="#methods-2026"><img align="right" alt="2026 Methods" src="assets/methods-2026-en.svg" height="22"></a>`06` &nbsp;Spatial Memory & Streaming Video
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -695,7 +720,7 @@
 
 <a id="methods-2026-video"></a>
 
-#### Motion & Spatiotemporal Reasoning
+#### <a href="#methods-2026"><img align="right" alt="2026 Methods" src="assets/methods-2026-en.svg" height="22"></a>`07` &nbsp;Motion & Spatiotemporal Reasoning
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -736,7 +761,7 @@
 
 <a id="methods-2026-navigation"></a>
 
-#### Navigation & Driving
+#### <a href="#methods-2026"><img align="right" alt="2026 Methods" src="assets/methods-2026-en.svg" height="22"></a>`08` &nbsp;Navigation & Driving
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -769,7 +794,7 @@
 
 <a id="methods-2026-robotics"></a>
 
-#### Manipulation & Physical Interaction
+#### <a href="#methods-2026"><img align="right" alt="2026 Methods" src="assets/methods-2026-en.svg" height="22"></a>`09` &nbsp;Manipulation & Physical Interaction
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -789,7 +814,7 @@
 
 <a id="methods-2026-diagrams"></a>
 
-#### Diagrams, Puzzles & Mental Rotation
+#### <a href="#methods-2026"><img align="right" alt="2026 Methods" src="assets/methods-2026-en.svg" height="22"></a>`10` &nbsp;Diagrams, Puzzles & Mental Rotation
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -805,7 +830,7 @@
 
 <a id="methods-2026-cartography"></a>
 
-#### Maps & Geospatial Reasoning
+#### <a href="#methods-2026"><img align="right" alt="2026 Methods" src="assets/methods-2026-en.svg" height="22"></a>`11` &nbsp;Maps & Geospatial Reasoning
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -815,7 +840,7 @@
 
 <a id="methods-2026-tools"></a>
 
-#### Prompting, Programs & Tool Use
+#### <a href="#methods-2026"><img align="right" alt="2026 Methods" src="assets/methods-2026-en.svg" height="22"></a>`13` &nbsp;Prompting, Programs & Tool Use
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -859,7 +884,7 @@
 
 <a id="methods-2026-learning"></a>
 
-#### Training Data & Supervision
+#### <a href="#methods-2026"><img align="right" alt="2026 Methods" src="assets/methods-2026-en.svg" height="22"></a>`14` &nbsp;Training Data & Supervision
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -887,7 +912,7 @@
 
 <a id="methods-2026-reward"></a>
 
-#### Reinforcement Learning & Preference Optimization
+#### <a href="#methods-2026"><img align="right" alt="2026 Methods" src="assets/methods-2026-en.svg" height="22"></a>`15` &nbsp;Reinforcement Learning & Preference Optimization
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -931,7 +956,7 @@
 
 <a id="methods-2026-distillation"></a>
 
-#### Knowledge Distillation
+#### <a href="#methods-2026"><img align="right" alt="2026 Methods" src="assets/methods-2026-en.svg" height="22"></a>`16` &nbsp;Knowledge Distillation
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -950,7 +975,7 @@
 
 <a id="methods-2026-compression"></a>
 
-#### Frame Selection & Token Compression
+#### <a href="#methods-2026"><img align="right" alt="2026 Methods" src="assets/methods-2026-en.svg" height="22"></a>`17` &nbsp;Frame Selection & Token Compression
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -970,17 +995,17 @@
 | DARE | [Efficient Multimodal Spatial Reasoning via Dynamic and Asymmetric Routing](https://openreview.net/forum?id=BQASoLmREU) | ICLR 2026 | — |
 | MSSR | [Pursuing Minimal Sufficiency in Spatial Reasoning](https://arxiv.org/abs/2510.16688) | [ICLR 2026](https://openreview.net/forum?id=bZAKJwyn1n) | [GitHub](https://github.com/gyj155/mssr) |
 
+[↑ Back to index](#index)
+
 ## 2025
 
 <a id="benchmarks-2025"></a>
 
-### Benchmarks
-
-[General](#benchmarks-2025-ability) · [Relations](#benchmarks-2025-grounding) · [3D Geometry](#benchmarks-2025-geometry) · [Multi-View](#benchmarks-2025-views) · [Layouts](#benchmarks-2025-maps) · [Memory](#benchmarks-2025-memory) · [Motion](#benchmarks-2025-video) · [Navigation](#benchmarks-2025-navigation) · [Manipulation](#benchmarks-2025-robotics) · [Diagrams](#benchmarks-2025-diagrams) · [Geospatial](#benchmarks-2025-cartography) · [Robustness](#benchmarks-2025-diagnostics)
+### <img src="assets/benchmarks.svg" width="26" height="26" align="absmiddle" alt=""> &nbsp;Benchmarks
 
 <a id="benchmarks-2025-ability"></a>
 
-#### General Spatial Reasoning
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 Benchmarks" src="assets/benchmarks-2025-en.svg" height="22"></a>`01` &nbsp;General Spatial Reasoning
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -998,7 +1023,7 @@
 
 <a id="benchmarks-2025-grounding"></a>
 
-#### Spatial Relations & Grounding
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 Benchmarks" src="assets/benchmarks-2025-en.svg" height="22"></a>`02` &nbsp;Spatial Relations & Grounding
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1017,7 +1042,7 @@
 
 <a id="benchmarks-2025-geometry"></a>
 
-#### Metric Reasoning & 3D Geometry
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 Benchmarks" src="assets/benchmarks-2025-en.svg" height="22"></a>`03` &nbsp;Metric Reasoning & 3D Geometry
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1037,7 +1062,7 @@
 
 <a id="benchmarks-2025-views"></a>
 
-#### Perspective Taking & Multi-View Reasoning
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 Benchmarks" src="assets/benchmarks-2025-en.svg" height="22"></a>`04` &nbsp;Perspective Taking & Multi-View Reasoning
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1053,7 +1078,7 @@
 
 <a id="benchmarks-2025-maps"></a>
 
-#### Cognitive Maps & Scene Layouts
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 Benchmarks" src="assets/benchmarks-2025-en.svg" height="22"></a>`05` &nbsp;Cognitive Maps & Scene Layouts
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1064,7 +1089,7 @@
 
 <a id="benchmarks-2025-memory"></a>
 
-#### Spatial Memory & Streaming Video
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 Benchmarks" src="assets/benchmarks-2025-en.svg" height="22"></a>`06` &nbsp;Spatial Memory & Streaming Video
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1073,7 +1098,7 @@
 
 <a id="benchmarks-2025-video"></a>
 
-#### Motion & Spatiotemporal Reasoning
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 Benchmarks" src="assets/benchmarks-2025-en.svg" height="22"></a>`07` &nbsp;Motion & Spatiotemporal Reasoning
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1091,7 +1116,7 @@
 
 <a id="benchmarks-2025-navigation"></a>
 
-#### Navigation & Driving
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 Benchmarks" src="assets/benchmarks-2025-en.svg" height="22"></a>`08` &nbsp;Navigation & Driving
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1106,7 +1131,7 @@
 
 <a id="benchmarks-2025-robotics"></a>
 
-#### Manipulation & Physical Interaction
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 Benchmarks" src="assets/benchmarks-2025-en.svg" height="22"></a>`09` &nbsp;Manipulation & Physical Interaction
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1117,7 +1142,7 @@
 
 <a id="benchmarks-2025-diagrams"></a>
 
-#### Diagrams, Puzzles & Mental Rotation
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 Benchmarks" src="assets/benchmarks-2025-en.svg" height="22"></a>`10` &nbsp;Diagrams, Puzzles & Mental Rotation
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1139,7 +1164,7 @@
 
 <a id="benchmarks-2025-cartography"></a>
 
-#### Maps & Geospatial Reasoning
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 Benchmarks" src="assets/benchmarks-2025-en.svg" height="22"></a>`11` &nbsp;Maps & Geospatial Reasoning
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1151,7 +1176,7 @@
 
 <a id="benchmarks-2025-diagnostics"></a>
 
-#### Bias & Robustness
+#### <a href="#benchmarks-2025"><img align="right" alt="2025 Benchmarks" src="assets/benchmarks-2025-en.svg" height="22"></a>`12` &nbsp;Bias & Robustness
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1163,15 +1188,15 @@
 | COMFORT | [Do Vision-Language Models Represent Space and How? Evaluating Spatial Frame of Reference Under Ambiguities](https://arxiv.org/abs/2410.17385) | [ICLR 2025](https://openreview.net/forum?id=84pDoCD4lH) | — |
 | SPACE | [Does Spatial Cognition Emerge in Frontier Models?](https://arxiv.org/abs/2410.06468) | [ICLR 2025](https://openreview.net/forum?id=WK6K1FMEQ1) | [GitHub](https://github.com/apple-aiml-research/ml-space-benchmark) |
 
+[↑ Back to index](#index)
+
 <a id="methods-2025"></a>
 
-### Methods
-
-[Relations](#methods-2025-grounding) · [3D Geometry](#methods-2025-geometry) · [Multi-View](#methods-2025-views) · [Layouts](#methods-2025-maps) · [Memory](#methods-2025-memory) · [Motion](#methods-2025-video) · [Navigation](#methods-2025-navigation) · [Manipulation](#methods-2025-robotics) · [Diagrams](#methods-2025-diagrams) · [Geospatial](#methods-2025-cartography) · [Tools](#methods-2025-tools) · [Supervision](#methods-2025-learning) · [RL](#methods-2025-reward) · [Distillation](#methods-2025-distillation)
+### <img src="assets/methods.svg" width="26" height="26" align="absmiddle" alt=""> &nbsp;Methods
 
 <a id="methods-2025-grounding"></a>
 
-#### Spatial Relations & Grounding
+#### <a href="#methods-2025"><img align="right" alt="2025 Methods" src="assets/methods-2025-en.svg" height="22"></a>`02` &nbsp;Spatial Relations & Grounding
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1191,7 +1216,7 @@
 
 <a id="methods-2025-geometry"></a>
 
-#### Metric Reasoning & 3D Geometry
+#### <a href="#methods-2025"><img align="right" alt="2025 Methods" src="assets/methods-2025-en.svg" height="22"></a>`03` &nbsp;Metric Reasoning & 3D Geometry
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1221,7 +1246,7 @@
 
 <a id="methods-2025-views"></a>
 
-#### Perspective Taking & Multi-View Reasoning
+#### <a href="#methods-2025"><img align="right" alt="2025 Methods" src="assets/methods-2025-en.svg" height="22"></a>`04` &nbsp;Perspective Taking & Multi-View Reasoning
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1237,7 +1262,7 @@
 
 <a id="methods-2025-maps"></a>
 
-#### Cognitive Maps & Scene Layouts
+#### <a href="#methods-2025"><img align="right" alt="2025 Methods" src="assets/methods-2025-en.svg" height="22"></a>`05` &nbsp;Cognitive Maps & Scene Layouts
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1254,7 +1279,7 @@
 
 <a id="methods-2025-memory"></a>
 
-#### Spatial Memory & Streaming Video
+#### <a href="#methods-2025"><img align="right" alt="2025 Methods" src="assets/methods-2025-en.svg" height="22"></a>`06` &nbsp;Spatial Memory & Streaming Video
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1263,7 +1288,7 @@
 
 <a id="methods-2025-video"></a>
 
-#### Motion & Spatiotemporal Reasoning
+#### <a href="#methods-2025"><img align="right" alt="2025 Methods" src="assets/methods-2025-en.svg" height="22"></a>`07` &nbsp;Motion & Spatiotemporal Reasoning
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1280,7 +1305,7 @@
 
 <a id="methods-2025-navigation"></a>
 
-#### Navigation & Driving
+#### <a href="#methods-2025"><img align="right" alt="2025 Methods" src="assets/methods-2025-en.svg" height="22"></a>`08` &nbsp;Navigation & Driving
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1301,7 +1326,7 @@
 
 <a id="methods-2025-robotics"></a>
 
-#### Manipulation & Physical Interaction
+#### <a href="#methods-2025"><img align="right" alt="2025 Methods" src="assets/methods-2025-en.svg" height="22"></a>`09` &nbsp;Manipulation & Physical Interaction
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1321,7 +1346,7 @@
 
 <a id="methods-2025-diagrams"></a>
 
-#### Diagrams, Puzzles & Mental Rotation
+#### <a href="#methods-2025"><img align="right" alt="2025 Methods" src="assets/methods-2025-en.svg" height="22"></a>`10` &nbsp;Diagrams, Puzzles & Mental Rotation
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1329,7 +1354,7 @@
 
 <a id="methods-2025-cartography"></a>
 
-#### Maps & Geospatial Reasoning
+#### <a href="#methods-2025"><img align="right" alt="2025 Methods" src="assets/methods-2025-en.svg" height="22"></a>`11` &nbsp;Maps & Geospatial Reasoning
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1337,7 +1362,7 @@
 
 <a id="methods-2025-tools"></a>
 
-#### Prompting, Programs & Tool Use
+#### <a href="#methods-2025"><img align="right" alt="2025 Methods" src="assets/methods-2025-en.svg" height="22"></a>`13` &nbsp;Prompting, Programs & Tool Use
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1348,7 +1373,7 @@
 
 <a id="methods-2025-learning"></a>
 
-#### Training Data & Supervision
+#### <a href="#methods-2025"><img align="right" alt="2025 Methods" src="assets/methods-2025-en.svg" height="22"></a>`14` &nbsp;Training Data & Supervision
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1368,7 +1393,7 @@
 
 <a id="methods-2025-reward"></a>
 
-#### Reinforcement Learning & Preference Optimization
+#### <a href="#methods-2025"><img align="right" alt="2025 Methods" src="assets/methods-2025-en.svg" height="22"></a>`15` &nbsp;Reinforcement Learning & Preference Optimization
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1390,24 +1415,24 @@
 
 <a id="methods-2025-distillation"></a>
 
-#### Knowledge Distillation
+#### <a href="#methods-2025"><img align="right" alt="2025 Methods" src="assets/methods-2025-en.svg" height="22"></a>`16` &nbsp;Knowledge Distillation
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
 | SpatialTraceGen | [SpatialTraceGen: High-Fidelity Traces for Efficient VLM Spatial Reasoning Distillation](https://arxiv.org/abs/2511.00054) | arXiv 2025 | — |
 | Geometric Distillation | [3D-Aware Vision-Language Models Fine-Tuning with Geometric Distillation](https://arxiv.org/abs/2506.09883) | [EMNLP Findings 2025](https://aclanthology.org/2025.findings-emnlp.562/) | — |
 
+[↑ Back to index](#index)
+
 ## 2024
 
 <a id="benchmarks-2024"></a>
 
-### Benchmarks
-
-[Relations](#benchmarks-2024-grounding) · [3D Geometry](#benchmarks-2024-geometry) · [Multi-View](#benchmarks-2024-views) · [Navigation](#benchmarks-2024-navigation) · [Diagrams](#benchmarks-2024-diagrams) · [Geospatial](#benchmarks-2024-cartography)
+### <img src="assets/benchmarks.svg" width="26" height="26" align="absmiddle" alt=""> &nbsp;Benchmarks
 
 <a id="benchmarks-2024-grounding"></a>
 
-#### Spatial Relations & Grounding
+#### <a href="#benchmarks-2024"><img align="right" alt="2024 Benchmarks" src="assets/benchmarks-2024-en.svg" height="22"></a>`02` &nbsp;Spatial Relations & Grounding
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1418,7 +1443,7 @@
 
 <a id="benchmarks-2024-geometry"></a>
 
-#### Metric Reasoning & 3D Geometry
+#### <a href="#benchmarks-2024"><img align="right" alt="2024 Benchmarks" src="assets/benchmarks-2024-en.svg" height="22"></a>`03` &nbsp;Metric Reasoning & 3D Geometry
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1428,7 +1453,7 @@
 
 <a id="benchmarks-2024-views"></a>
 
-#### Perspective Taking & Multi-View Reasoning
+#### <a href="#benchmarks-2024"><img align="right" alt="2024 Benchmarks" src="assets/benchmarks-2024-en.svg" height="22"></a>`04` &nbsp;Perspective Taking & Multi-View Reasoning
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1438,7 +1463,7 @@
 
 <a id="benchmarks-2024-navigation"></a>
 
-#### Navigation & Driving
+#### <a href="#benchmarks-2024"><img align="right" alt="2024 Benchmarks" src="assets/benchmarks-2024-en.svg" height="22"></a>`08` &nbsp;Navigation & Driving
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1446,7 +1471,7 @@
 
 <a id="benchmarks-2024-diagrams"></a>
 
-#### Diagrams, Puzzles & Mental Rotation
+#### <a href="#benchmarks-2024"><img align="right" alt="2024 Benchmarks" src="assets/benchmarks-2024-en.svg" height="22"></a>`10` &nbsp;Diagrams, Puzzles & Mental Rotation
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1454,21 +1479,21 @@
 
 <a id="benchmarks-2024-cartography"></a>
 
-#### Maps & Geospatial Reasoning
+#### <a href="#benchmarks-2024"><img align="right" alt="2024 Benchmarks" src="assets/benchmarks-2024-en.svg" height="22"></a>`11` &nbsp;Maps & Geospatial Reasoning
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
 |  | [Multimodal Self-Instruct: Synthetic Abstract Image and Visual Reasoning Instruction Using Language Model](https://arxiv.org/abs/2407.07053) | [EMNLP 2024](https://aclanthology.org/2024.emnlp-main.1072/) | [GitHub](https://github.com/zwq2018/Multi-modal-Self-instruct) |
 
+[↑ Back to index](#index)
+
 <a id="methods-2024"></a>
 
-### Methods
-
-[Relations](#methods-2024-grounding) · [3D Geometry](#methods-2024-geometry) · [Multi-View](#methods-2024-views) · [Navigation](#methods-2024-navigation) · [Manipulation](#methods-2024-robotics) · [Diagrams](#methods-2024-diagrams) · [Geospatial](#methods-2024-cartography) · [Tools](#methods-2024-tools) · [Supervision](#methods-2024-learning)
+### <img src="assets/methods.svg" width="26" height="26" align="absmiddle" alt=""> &nbsp;Methods
 
 <a id="methods-2024-grounding"></a>
 
-#### Spatial Relations & Grounding
+#### <a href="#methods-2024"><img align="right" alt="2024 Methods" src="assets/methods-2024-en.svg" height="22"></a>`02` &nbsp;Spatial Relations & Grounding
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1476,7 +1501,7 @@
 
 <a id="methods-2024-geometry"></a>
 
-#### Metric Reasoning & 3D Geometry
+#### <a href="#methods-2024"><img align="right" alt="2024 Methods" src="assets/methods-2024-en.svg" height="22"></a>`03` &nbsp;Metric Reasoning & 3D Geometry
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1485,7 +1510,7 @@
 
 <a id="methods-2024-views"></a>
 
-#### Perspective Taking & Multi-View Reasoning
+#### <a href="#methods-2024"><img align="right" alt="2024 Methods" src="assets/methods-2024-en.svg" height="22"></a>`04` &nbsp;Perspective Taking & Multi-View Reasoning
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1494,7 +1519,7 @@
 
 <a id="methods-2024-navigation"></a>
 
-#### Navigation & Driving
+#### <a href="#methods-2024"><img align="right" alt="2024 Methods" src="assets/methods-2024-en.svg" height="22"></a>`08` &nbsp;Navigation & Driving
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1502,7 +1527,7 @@
 
 <a id="methods-2024-robotics"></a>
 
-#### Manipulation & Physical Interaction
+#### <a href="#methods-2024"><img align="right" alt="2024 Methods" src="assets/methods-2024-en.svg" height="22"></a>`09` &nbsp;Manipulation & Physical Interaction
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1511,7 +1536,7 @@
 
 <a id="methods-2024-diagrams"></a>
 
-#### Diagrams, Puzzles & Mental Rotation
+#### <a href="#methods-2024"><img align="right" alt="2024 Methods" src="assets/methods-2024-en.svg" height="22"></a>`10` &nbsp;Diagrams, Puzzles & Mental Rotation
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1519,7 +1544,7 @@
 
 <a id="methods-2024-cartography"></a>
 
-#### Maps & Geospatial Reasoning
+#### <a href="#methods-2024"><img align="right" alt="2024 Methods" src="assets/methods-2024-en.svg" height="22"></a>`11` &nbsp;Maps & Geospatial Reasoning
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1527,7 +1552,7 @@
 
 <a id="methods-2024-tools"></a>
 
-#### Prompting, Programs & Tool Use
+#### <a href="#methods-2024"><img align="right" alt="2024 Methods" src="assets/methods-2024-en.svg" height="22"></a>`13` &nbsp;Prompting, Programs & Tool Use
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
@@ -1535,10 +1560,12 @@
 
 <a id="methods-2024-learning"></a>
 
-#### Training Data & Supervision
+#### <a href="#methods-2024"><img align="right" alt="2024 Methods" src="assets/methods-2024-en.svg" height="22"></a>`14` &nbsp;Training Data & Supervision
 
 | Name | Title | Venue | Code |
 |---|---|---|---|
 | REVISION | [REVISION: Rendering Tools Enable Spatial Fidelity in Vision-Language Models](https://arxiv.org/abs/2408.02231) | [ECCV 2024](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/04416.pdf) | — |
+
+[↑ Back to index](#index)
 
 [Reading notes](docs/all.md) · [Surveys &amp; analyses](docs/analysis.md) · [Atlas](docs/atlas.md) · [Offline search](index.html) · [Related work](docs/related.md) · [Scope](docs/scope.md) · [CSV](data/papers.csv) · [BibTeX](data/papers.bib) · [Contribute](CONTRIBUTING.md)

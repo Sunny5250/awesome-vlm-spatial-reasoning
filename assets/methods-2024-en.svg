@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="118" height="22" viewBox="0 0 118 22">
+  <rect width="118" height="22" rx="5" fill="#5a49b5"/>
+  <path d="M41 5v12" stroke="white" stroke-opacity=".45"/>
+  <g font-family="Arial,'Noto Sans CJK SC',sans-serif" font-weight="600" font-size="12" fill="white">
+    <text x="7" y="15">2024</text>
+    <text x="48" y="15">Methods</text>
+  </g>
+  <path transform="translate(107 11)" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none" d="M0 4V-4 M-3 -1L0 -4 3 -1"/>
+</svg>
