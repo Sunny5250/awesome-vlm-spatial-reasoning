@@ -8,6 +8,8 @@ import re
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 
+from directory import md
+
 
 def require(test, message):
     if not test:
@@ -55,6 +57,12 @@ def inputs(rows, related, guides, start, end, topics, roles):
             and p["summary_zh"],
             p["id"],
         )
+        for kind in ("benchmark", "method"):
+            name = p[kind + "_name"]
+            require(
+                name == name.strip() and not any(c in name for c in "\r\n|"), p["id"]
+            )
+            require(not name or kind.capitalize() in p["role"], p["id"])
     by_id = {p["id"]: p for p in rows}
     seen = set()
     for g in guides:
@@ -113,11 +121,28 @@ def outputs(root: Path, rows: list[dict], groups: dict) -> None:
 
     for name in ["README.md", "README.zh-CN.md"]:
         body = pages[root / name]
-        links = paper_links(body, r"^\| \[.*?\]\((https://[^)]+)\)")
-        expected = Counter(
-            r["paper"] for label in ("benchmarks", "methods") for r in groups[label][1]
+        seen = Counter()
+        sections = re.split(
+            r'<a id="((?:benchmarks|methods)-20\d{2}-[a-z]+)"></a>', body
         )
-        require(Counter(links) == expected, f"Incorrect coverage in {name}")
+        for anchor, section in zip(sections[1::2], sections[2::2]):
+            kind, year, _ = anchor.split("-", 2)
+            for line in section.splitlines():
+                if not line.startswith("| "):
+                    continue
+                cells = re.split(r"(?<!\\)\|", line)[1:-1]
+                require(len(cells) == 4, f"Expected four columns in {name}")
+                if not cells[1].strip().startswith("["):
+                    continue
+                paper = paper_links(cells[1], r"\]\((https://[^)]+)\)")[0]
+                require(year in cells[2], f"Missing publication year for {paper}")
+                seen[kind, paper, cells[0].strip()] += 1
+        expected = Counter(
+            (kind, unquote(r["paper"]), md(r[kind.removesuffix("s") + "_name"]))
+            for kind in ("benchmarks", "methods")
+            for r in groups[kind][1]
+        )
+        require(seen == expected, f"Incorrect paper or name in {name}")
     for name, (_, subset) in groups.items():
         if name in ("benchmarks", "methods"):
             continue

@@ -23,7 +23,7 @@ ROLES = {
     "Survey": ["S"],
 }
 TITLE = "# Awesome VLM Spatial Reasoning [![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome)"
-HEAD = [["Title", "Venue", "Code"], ["论文标题", "发表会议", "代码"]]
+HEAD = [["Name", "Title", "Venue", "Code"], ["名称", "论文标题", "会议或期刊", "代码"]]
 
 
 def read(name):
@@ -36,12 +36,16 @@ def published(p):
     return match[1] if match else p["date"][:4]
 
 
-def row(p, year=True):
+def venue_label(p):
     name = p["venue"] or "arXiv"
-    if not year:
-        name = re.sub(r" 20\d\d$", "", name)
+    return name if re.search(r" 20\d\d$", name) else f"{name} {published(p)}"
+
+
+def row(p, kind=None):
+    name = venue_label(p)
     venue = link(name, p["venue_url"]) or md(name)
-    return [link(p["title"], p["paper"]), venue, link("GitHub", p["code"]) or "—"]
+    cells = [link(p["title"], p["paper"]), venue, link("GitHub", p["code"]) or "—"]
+    return [md(p[kind + "_name"]), *cells] if kind else cells
 
 
 def homepage(rows, lang):
@@ -82,7 +86,10 @@ def homepage(rows, lang):
                     [
                         f'<a id="{anchor}-{k}"></a>',
                         "#### " + FAMILIES[k][lang],
-                        table(HEAD[lang], [row(p, False) for p in groups[k]]),
+                        table(
+                            HEAD[lang],
+                            [row(p, slug.removesuffix("s")) for p in groups[k]],
+                        ),
                     ]
                 )
         nav.append(f"**[{year}](#{year})**　" + " · ".join(links))
@@ -168,7 +175,7 @@ def list_page(name, title, records):
     for year, group in groups:
         out.append("## " + year)
         if name == "related":
-            out.append(table(HEAD[0], [row(p) for p in group]))
+            out.append(table(HEAD[0][1:], [row(p) for p in group]))
             continue
         for month, papers in groupby(group, key=lambda p: p["date"][:7]):
             out.append("### " + month)
@@ -201,7 +208,7 @@ def venues(rows):
     return "\n\n".join(out)
 
 
-def viewer(rows, related, guides):
+def viewer(rows, related):
     papers = []
     for p in [*rows, *related]:
         papers.append(
@@ -210,14 +217,18 @@ def viewer(rows, related, guides):
                 paper=p["paper"],
                 date=p["date"],
                 authors=p["authors"].split(" | "),
-                name=" ".join(g["name"] for g in guides if g["id"] == p["id"]),
+                name=" ".join(
+                    dict.fromkeys(
+                        filter(None, [p.get("benchmark_name"), p.get("method_name")])
+                    )
+                ),
                 topic=p.get("topic", "related"),
                 benchmarkTopic=p.get("benchmark_topic", ""),
                 roles=ROLES.get(p.get("role"), []),
                 summary=p.get("summary_zh", ""),
                 code=p["code"],
                 resources=resources(p),
-                venue=p["venue"],
+                venue=venue_label(p),
                 other_version=p["venue_url"],
             )
         )
@@ -288,7 +299,7 @@ def build(check):
         ),
     )
     write("data/papers.bib", bibliography(rows))
-    write("index.html", viewer(rows, related, guides))
+    write("index.html", viewer(rows, related))
     atlas.render(rows, write)
     verify.outputs(ROOT, rows, lists)
     print(", ".join(f"{key} {len(v)}" for key, (_, v) in lists.items()))
